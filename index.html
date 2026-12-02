@@ -98,6 +98,9 @@ nav button.active,nav button:hover{opacity:1;background:rgba(255,255,255,.09)}
 .acc-sync{font-size:12px;opacity:.7;min-height:16px;margin-bottom:4px}
 .acc-msg{font-size:13px;min-height:18px;margin-top:10px;color:#ffc4cf}
 .acc-msg.ok{color:#d9f5d9}
+.account [hidden]{display:none}
+.acc-settings{max-width:420px;margin:12px auto 0}
+.acc-settings summary{width:fit-content;margin:auto;cursor:pointer}
 .p-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .ghost{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:11px 20px;background:transparent;color:#f7f1f6;cursor:pointer;font:500 13px Montserrat}
 .saved{font-size:12px;opacity:0;transition:.4s;margin-top:10px;color:#ead9ed}.saved.show{opacity:.8}
@@ -436,16 +439,20 @@ if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign
     <form class="p-form" id="accForm" autocomplete="on">
       <div><label for="accLogin" data-i18n="acc.login">Логин</label><input type="text" id="accLogin" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
       <div><label for="accPass" data-i18n="acc.password">Пароль</label><input type="password" id="accPass" maxlength="64" autocomplete="current-password"></div>
-      <div class="p-actions"><button type="submit" class="play" data-i18n="acc.signin">Войти</button><button type="button" class="ghost" id="accSignUp" data-i18n="acc.signup">Создать аккаунт</button></div>
+      <div class="p-actions"><button type="submit" class="play" id="accSubmit" data-i18n="acc.signin">Войти</button><button type="button" class="ghost" id="accMode" data-i18n="acc.signup">Создать аккаунт</button></div>
     </form>
     <div id="accIn" hidden>
       <div class="acc-who"><span data-i18n="acc.as">Вы вошли как</span> <b id="accWho"></b></div>
       <div class="acc-sync" id="accSync"></div>
-      <form class="p-form" id="accChange" autocomplete="off">
-        <div><label for="accNewLogin" data-i18n="acc.newLogin">Новый логин</label><input type="text" id="accNewLogin" maxlength="24" autocapitalize="off" spellcheck="false"></div>
-        <div><label for="accNewPass" data-i18n="acc.newPass">Новый пароль</label><input type="password" id="accNewPass" maxlength="64" autocomplete="new-password"></div>
-        <div class="p-actions"><button type="submit" class="play" data-i18n="acc.saveChanges">Сохранить</button><button type="button" class="ghost" id="accOut" data-i18n="acc.signout">Выйти</button></div>
-      </form>
+      <div class="p-actions"><button type="button" class="ghost" id="accOut" data-i18n="acc.signout">Выйти</button></div>
+      <details class="acc-settings" id="accSettings">
+        <summary data-i18n="acc.settings">Настройки аккаунта</summary>
+        <form class="p-form" id="accChange" autocomplete="off">
+          <div><label for="accNewLogin" data-i18n="acc.newLogin">Новый логин</label><input type="text" id="accNewLogin" maxlength="24" autocapitalize="off" spellcheck="false"></div>
+          <div><label for="accNewPass" data-i18n="acc.newPass">Новый пароль</label><input type="password" id="accNewPass" maxlength="64" autocomplete="new-password"></div>
+          <div class="p-actions"><button type="submit" class="play" data-i18n="acc.saveChanges">Сохранить</button></div>
+        </form>
+      </details>
     </div>
     <div class="acc-msg" id="accMsg"></div>
   </div>
@@ -507,6 +514,11 @@ var LANG=(function(){
   var b=(navigator.language||'ru').slice(0,2).toLowerCase();
   return LANGS.indexOf(b)>=0?b:'ru';
 })();
+I18N.ru["acc.settings"]='Настройки аккаунта';
+I18N.en["acc.settings"]='Account settings';
+I18N.es["acc.settings"]='Ajustes de la cuenta';
+I18N.de["acc.settings"]='Kontoeinstellungen';
+I18N.ko["acc.settings"]='계정 설정';
 function t(key){return (I18N[LANG]&&I18N[LANG][key])||I18N.ru[key]||key}
 function applyLang(lang){
   if(lang){LANG=lang;try{localStorage.setItem('ipm_lang',lang)}catch(e){}}
@@ -1099,7 +1111,7 @@ applyLang();
   var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{lock:async function(n,t,fn){return await fn()}}});
   // любой запрос к серверу — не дольше 15 секунд, иначе «Не получилось»
   function T(p){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},15000)})])}
-  var user=null, login='', lastPushed=null, busy=false, timer=null;
+  var user=null, login='', lastPushed=null, busy=false, timer=null, registering=false, submitting=false;
 
   function msg(key,ok){var m=$('accMsg'); m.textContent=key?t(key):''; m.classList.toggle('ok',!!ok);}
   function validLogin(l){return l.length>=3&&l.length<=24&&/^[\p{L}\p{N}_.\-]+$/u.test(l)}
@@ -1116,6 +1128,16 @@ applyLang();
     rm.forEach(function(k){localStorage.removeItem(k)});
     Object.keys(d).forEach(function(k){ if(typeof d[k]==='string') localStorage.setItem(k,d[k]); });
   }
+  function setAuthMode(mode){
+    registering=mode;
+    var labels={accSubmit:registering?'acc.signup':'acc.signin',accMode:registering?'acc.signin':'acc.signup'};
+    Object.keys(labels).forEach(function(id){
+      var button=$(id); button.dataset.i18n=labels[id]; button.textContent=t(labels[id]);
+    });
+    $('accPass').autocomplete=registering?'new-password':'current-password';
+  }
+  $('accMode').onclick=function(){ setAuthMode(!registering); msg(''); };
+
   function show(){
     var on=!!user;
     $('accForm').hidden=on; $('accIn').hidden=!on;
@@ -1167,7 +1189,11 @@ applyLang();
   }
 
   $('accForm').addEventListener('submit',async function(e){
-    e.preventDefault(); try{ await signIn(); }catch(err){ console.warn(err); msg('acc.err'); }
+    e.preventDefault(); if(submitting) return;
+    submitting=true; $('accSubmit').disabled=$('accMode').disabled=true;
+    try{ await (registering?signUp():signIn()); }
+    catch(err){ console.warn(err); msg('acc.err'); }
+    finally{ submitting=false; $('accSubmit').disabled=$('accMode').disabled=false; }
   });
   async function signIn(){
     var l=$('accLogin').value.trim(), p=$('accPass').value;
@@ -1183,9 +1209,6 @@ applyLang();
     await afterSignIn(s.data.user,false);
   }
 
-  $('accSignUp').onclick=async function(){
-    try{ await signUp(); }catch(err){ console.warn(err); msg('acc.err'); }
-  };
   async function signUp(){
     var l=$('accLogin').value.trim(), p=$('accPass').value;
     if(!validLogin(l)){msg('acc.badLogin');return}
@@ -1222,7 +1245,7 @@ applyLang();
     if(done){show(); msg('acc.changed',true);}
   });
 
-  $('accOut').onclick=async function(){ await push(); await sb.auth.signOut(); user=null; clearInterval(timer); show(); syncState(''); msg('acc.signedOut',true); };
+  $('accOut').onclick=async function(){ await push(); await sb.auth.signOut(); user=null; clearInterval(timer); $('accSettings').open=false; $('accChange').reset(); setAuthMode(false); show(); syncState(''); msg('acc.signedOut',true); };
 
   document.addEventListener('langchange',show);
   // уже вошли раньше на этом устройстве

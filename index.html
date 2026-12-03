@@ -345,6 +345,7 @@ html[lang=ko] .card p,html[lang=ko] .empty{word-break:keep-all}
   html.mdesign .card{padding:0;min-height:0;border-radius:16px}
   html.mdesign .card>.cover{aspect-ratio:9/16;margin:0 0 10px;border-radius:0;position:relative;isolation:isolate;overflow:hidden;
     background-size:contain;background-repeat:no-repeat;background-position:center 40%}
+  html.mphone .cover[data-cover]:not([data-ok]){background-image:none!important}
   html.mdesign .card>.cover::before{content:"";position:absolute;inset:-24px;background-image:inherit;background-size:cover;background-position:center;filter:blur(18px) brightness(.6)}
   html.mdesign .card>.cover::after{content:"";position:absolute;inset:0;background-image:inherit;background-size:contain;background-repeat:no-repeat;background-position:center 40%}
   html.mdesign .card.mposter>.cover{background-size:cover;background-position:center top}
@@ -392,7 +393,9 @@ try{var s=JSON.parse(localStorage.getItem('ipm_view')||'{}');for(var k in s)c[k]
 var r=document.documentElement;
 r.style.setProperty('--bright',c.bright/100);r.style.setProperty('--cols-pc',c.pc);r.style.setProperty('--cols-phone',c.phone);
 if(c.bright!==100)r.classList.add('bright');if(c.phone==2)r.classList.add('ph2');
-if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign)r.classList.add('mdesign');})();
+if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign)r.classList.add('mdesign');
+// телефон + мобильный дизайн: не грузить горизонтальные заставки из разметки, сразу ставится вертикальная
+if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mphone');})();
 </script>
 </head>
 <body class="splash">
@@ -570,7 +573,14 @@ function resolveCover(f,cb){
   })(0);
 }
 function applyCovers(){
+  var guess=isPhone()&&mobileDesignOn()&&LANG==='ru';
   document.querySelectorAll('.cover[data-cover]').forEach(function(el){
+    // на телефоне сразу показываем вертикальную заставку, не дожидаясь проверки файлов
+    if(guess&&!el.dataset.ok){
+      el.style.backgroundImage="url('covers/mobile/"+el.dataset.cover+"')"; el.style.aspectRatio='';
+      var cd=el.closest('.card'); if(cd) cd.classList.add('mposter');
+    }
+    el.dataset.ok='1';
     resolveCover(el.dataset.cover,function(r){
       el.style.backgroundImage="url('"+r.url+"')";
       el.style.aspectRatio=r.mobile?(r.w+'/'+r.h):'';

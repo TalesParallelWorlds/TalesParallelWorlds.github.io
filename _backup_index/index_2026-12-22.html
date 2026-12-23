@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Истории параллельных миров</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%BF%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BC%D0%B8%D1%80%D0%BE%D0%B2_files/css2_axgS.css" rel="stylesheet">
+<style>
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('fonts/PlayfairDisplay-Italic-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('fonts/PlayfairDisplay-Italic-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('fonts/PlayfairDisplay-Italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/GreatVibes-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/GreatVibes-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/GreatVibes-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/GreatVibes-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+    font-family:Montserrat,sans-serif;
+    color:#f7f1f6;
+    background:#120d18;
+}
+
+.app{
+    height:100%;
+    display:flex;flex-direction:column;
+    position:relative;
+    overflow:hidden;
+
+}
+/* Фон отдельным слоем: к нему применяется настройка «Яркость» */
+.bg{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.38) 100%),url("background.jpg") center/cover no-repeat}
+/* «Яркость» из настроек — для всего сайта: фон, текст, обложки */
+html.bright .app{filter:brightness(var(--bright,1))}
+:root{color-scheme:dark light}
+.stars{position:absolute;inset:0;opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:75px 75px;animation:drift 28s linear infinite}
+@keyframes drift{to{background-position:75px 75px}}
+header{position:relative;text-align:center;padding:3vh 20px 1.5vh}
+.logo{font-family:"Playfair Display","Cormorant Garamond",serif;font-style:italic;font-size:clamp(38px,5.4vw,78px);font-weight:400;letter-spacing:.01em;line-height:1.2;margin:0;padding:0 .15em;text-shadow:0 0 30px rgba(218,168,226,.35)}
+.subtitle{position:relative;opacity:.9;text-shadow:0 1px 10px rgba(50,25,80,.7);letter-spacing:.22em;text-transform:uppercase;font-size:10px;margin-top:34px}
+main{position:relative;flex:1;min-height:0;overflow:auto;padding:1vh 5vw 130px;-webkit-overflow-scrolling:touch}
+.panel{max-width:1150px;margin:auto}
+.section-title{font-family:"Cormorant Garamond",serif;font-size:36px;margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{min-height:300px;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:25px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.25);transition:.35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(225,181,231,.38)}
+.cover{aspect-ratio:16/9;border-radius:15px;background-color:#2a2033;background-size:cover;background-position:center;margin-bottom:20px;display:grid;place-items:center;font-family:"Cormorant Garamond";font-size:34px;color:#ead5ed}
+.card{display:flex;flex-direction:column}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;min-height:60px}
+.card h3{font-family:"Cormorant Garamond";font-size:30px;line-height:1.1;margin:0}
+.card h3:not(:has(small)){font-size:37px}
+.card h3 small{display:block;font-size:17px;font-style:italic;font-weight:500;opacity:.75;margin-top:3px;letter-spacing:.02em}
+.badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.card p{font-size:13.5px;line-height:1.65;opacity:.88;margin:0 0 22px;flex:1}
+.play.soon{opacity:.45;cursor:default}
+.play{border:0;border-radius:99px;padding:11px 20px;background:#ead9ed;color:#201524;font-weight:600;cursor:pointer}
+.card .play{align-self:flex-start;padding:16px 46px;font-size:16px;letter-spacing:.06em;box-shadow:0 8px 30px rgba(234,217,237,.18);transition:.25s}
+.card .play:not(.soon):hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(234,217,237,.35)}
+.empty{opacity:.6;text-align:center;padding:80px 20px}
+nav{position:absolute;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);width:min(820px,94vw);padding:10px;display:flex;justify-content:space-around;gap:5px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(18,13,25,.72);backdrop-filter:blur(22px);box-shadow:0 15px 60px rgba(0,0,0,.35)}
+nav button{border:0;background:transparent;color:#fff;opacity:.58;padding:10px 15px;border-radius:15px;cursor:pointer;font:500 12px Montserrat;transition:.25s}
+nav button.active,nav button:hover{opacity:1;background:rgba(255,255,255,.09)}
+.view{display:none;animation:fade .45s ease}.view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:rgba(4,3,7,.78);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modalbox{width:min(900px,95vw);height:min(650px,88vh);border-radius:22px;background:#17111d;border:1px solid rgba(255,255,255,.15);padding:20px;display:flex;flex-direction:column}
+.modalbox h2{font-family:"Cormorant Garamond";font-size:32px;margin:0 0 12px}.gamearea{flex:1;border-radius:15px;background:#09070d;display:grid;place-items:center;color:#777;text-align:center}.gamearea{overflow:hidden}.gamearea iframe{width:100%;height:100%;border:0;display:block;background:#09070d}
+@media(max-width:600px){.modal{padding:0}.modalbox{width:100vw;height:100vh;border-radius:0;padding:10px}.modalbox h2{font-size:24px;margin:0 0 6px}}
+.close{align-self:flex-end;background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
+@media(max-width:600px){nav button{font-size:9px;padding:9px 5px}.logo{font-size:40px}.subtitle{font-size:8px}}
+
+/* ---------- Звёзды ---------- */
+#starfield{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- Профиль ---------- */
+.profile{max-width:620px;margin:0 auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.25);text-align:center}
+.avatar{width:210px;height:210px;margin:0 auto 18px;border-radius:50%;background:#2a2033 center/cover no-repeat;border:2px solid rgba(234,217,237,.55);box-shadow:0 0 40px rgba(218,168,226,.25);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:80px;color:#ead5ed;cursor:pointer;position:relative;overflow:hidden}
+@media(max-width:600px){.avatar{width:170px;height:170px;font-size:64px}}
+.avatar .hint{position:absolute;inset:auto 0 0 0;padding:8px 0 14px;font:500 11px Montserrat;letter-spacing:.08em;background:rgba(0,0,0,.45);opacity:0;transition:.25s}
+.avatar:hover .hint{opacity:1}
+.p-name{font-family:"Cormorant Garamond",serif;font-size:38px;margin:0}
+.p-status{opacity:.7;font-style:italic;margin:8px 0 22px;min-height:1.2em;font-size:14px}
+.p-form{display:grid;gap:14px;text-align:left;margin-top:10px}
+.p-form[hidden],#accIn[hidden],#accBtns[hidden]{display:none}
+.p-form label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.p-form input[type=text]{width:100%;margin-top:6px;padding:12px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.28);color:#f7f1f6;font:14px Montserrat;outline:none;transition:.25s}
+.p-form input[type=text]:focus{border-color:rgba(225,181,231,.6)}
+.p-form input[type=password]{width:100%;margin-top:6px;padding:12px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.28);color:#f7f1f6;font:14px Montserrat;outline:none;transition:.25s;box-sizing:border-box}
+.p-form input[type=password]:focus{border-color:rgba(225,181,231,.6)}
+/* ---------- Аккаунт ---------- */
+.account{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+.acc-title{font-family:"Cormorant Garamond";font-size:26px;margin-bottom:4px}
+.acc-sub{font-size:13px;opacity:.8;margin-bottom:6px;line-height:1.5}
+.acc-who{font-size:15px;margin:6px 0 2px}
+.acc-sync{font-size:12px;opacity:.7;min-height:16px;margin-bottom:4px}
+.acc-msg{font-size:13px;min-height:18px;margin-top:10px;color:#ffc4cf}
+.acc-msg.ok{color:#d9f5d9}
+.p-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.ghost{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:11px 20px;background:transparent;color:#f7f1f6;cursor:pointer;font:500 13px Montserrat}
+.saved{font-size:12px;opacity:0;transition:.4s;margin-top:10px;color:#ead9ed}.saved.show{opacity:.8}
+
+/* ---------- Шестерёнка настроек ---------- */
+.gear{position:absolute;z-index:6;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(18,13,25,.55);backdrop-filter:blur(14px);color:#f7f1f6;cursor:pointer;display:grid;place-items:center;opacity:.75;transition:.3s}
+.gear svg{width:22px;height:22px;transition:transform .6s ease}
+.gear:hover,.gear.active{opacity:1;border-color:rgba(225,181,231,.45)}
+.gear:hover svg{transform:rotate(90deg)}
+
+#favCards{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+/* ---------- Сердечко ---------- */
+.heart{position:absolute;z-index:2;top:34px;left:34px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.18);backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;padding:0;transition:.25s}
+.heart svg{width:24px;height:24px;fill:transparent;stroke:#fff;stroke-width:1.7;transition:.3s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.heart:hover svg{transform:scale(1.1)}
+.heart.on svg{fill:rgba(255,190,215,.55);stroke:#ffd6e5}
+.heart.pop svg{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* ---------- Выбор области фото ---------- */
+.cropbox{width:min(420px,94vw);border-radius:22px;background:#17111d;border:1px solid rgba(255,255,255,.15);padding:22px;text-align:center}
+.cropbox h2{font-family:"Cormorant Garamond";font-size:30px;margin:0 0 14px}
+.crop-area{position:relative;width:min(320px,74vw);aspect-ratio:1;margin:0 auto;border-radius:14px;overflow:hidden;background:#09070d;touch-action:none;cursor:grab}
+.crop-area:active{cursor:grabbing}
+.crop-area canvas{width:100%;height:100%;display:block}
+.crop-ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.55);border:2px solid rgba(234,217,237,.8);pointer-events:none}
+.crop-zoom{width:min(320px,74vw);margin:18px auto 6px;display:block;accent-color:#ead9ed}
+.crop-hint{font-size:11px;opacity:.55;margin:6px 0 14px}
+@media(max-width:600px){header{padding-left:54px;padding-right:54px}.gear{top:12px;right:12px;width:40px;height:40px}.heart{top:30px;left:30px}}
+
+/* ---------- Настройки ---------- */
+.settings{max-width:620px;margin:0 auto;padding:26px 30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.set-row:last-child{border-bottom:0}
+.set-title{font-size:14px}.set-sub{font-size:11px;opacity:.55;margin-top:3px}
+.switch{position:relative;width:48px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.15);cursor:pointer;transition:.3s}
+.switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#f7f1f6;transition:.3s}
+.switch input:checked+span{background:rgba(234,180,215,.65)}
+.switch input:checked+span:before{transform:translateX(22px)}
+.vol{display:flex;align-items:center;gap:12px;flex:0 1 240px}
+.vol input{flex:1;accent-color:#ead9ed}
+.vol output{width:38px;text-align:right;font-size:12px;opacity:.7}
+.set-row.off .vol{opacity:.35;pointer-events:none}
+
+/* ---------- Заставка ----------
+   Пока на body класс .splash, виден только фон со звёздами и название по центру.
+   Клик в любом месте — заставка плавно уходит, появляется сайт и включается музыка. */
+header,main,nav,.gear{transition:opacity 1.4s ease}
+.splash header,.splash main,.splash nav,.splash .gear{opacity:0;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;transition:opacity 1.2s ease}
+.intro .logo{font-size:clamp(42px,6.8vw,100px);animation:introIn 2.4s .3s ease both}
+.intro .tap{margin-top:34px;font-size:12px;letter-spacing:.3em;text-shadow:0 1px 10px rgba(50,25,80,.8);text-transform:uppercase;opacity:0;animation:tapIn 1.5s 2.3s ease forwards,breathe 3s 3.8s ease-in-out infinite}
+.intro.hide{opacity:0;pointer-events:none}
+@keyframes introIn{from{opacity:0;transform:scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tapIn{to{opacity:.9}}
+@keyframes breathe{50%{opacity:.45}}
+
+/* Текст на светлых стеклянных блоках — лёгкая тень для читаемости */
+.card,.profile,.settings{text-shadow:0 1px 3px rgba(40,20,70,.55),0 0 14px rgba(40,20,70,.35)}
+.card p{opacity:1}.badge{opacity:.95}
+.card .play,.p-form input{text-shadow:none}
+
+/* ================= АДАПТИВНАЯ ВЁРСТКА =================
+   Всё ниже действует только на планшетах и телефонах. */
+@media(max-width:1024px){
+  @supports(height:100dvh){html,body,.app{height:100dvh}}
+  button,.card,.avatar{-webkit-tap-highlight-color:transparent}
+  main{padding:1vh 4vw calc(120px + env(safe-area-inset-bottom))}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{padding:22px}
+  .heart{top:31px;left:31px}
+  nav{width:min(720px,94vw);bottom:calc(14px + env(safe-area-inset-bottom))}
+  .modalbox{width:96vw;height:92vh}
+}
+/* Телефон в горизонтальном положении — игра на весь экран */
+@media(max-height:520px) and (orientation:landscape){
+  header{padding:10px 60px 4px}.logo{font-size:34px}.subtitle{margin-top:14px}
+  nav{bottom:6px;padding:4px;width:min(600px,80vw)}nav button{padding:7px 6px}
+  .gear{top:8px;right:10px;width:38px;height:38px}
+  .modal{padding:0}.modalbox{width:100vw;height:100dvh;border-radius:0;padding:6px 10px}
+  .modalbox h2{display:none}.close{position:absolute;top:4px;left:10px;z-index:2}
+}
+@media(max-width:600px){
+  header{padding:18px 52px 6px}
+  .logo{font-size:clamp(30px,8.6vw,44px)}
+  .subtitle{font-size:8.5px;letter-spacing:.16em;margin-top:22px;line-height:1.6}
+  .intro .logo{font-size:clamp(34px,10.5vw,58px)}
+  .intro .tap{font-size:11px}
+  main{padding:0 14px calc(104px + env(safe-area-inset-bottom))}
+  .section-title{font-size:28px;margin:14px 0 12px}
+  .cards{grid-template-columns:1fr;gap:16px}
+  .card{padding:16px;border-radius:18px;min-height:0}
+  .card:hover{transform:none}
+  .cover{margin-bottom:14px;border-radius:12px}
+  .heart{top:24px;left:24px;width:38px;height:38px}
+  .card-head{min-height:0}
+  .card h3{font-size:27px}
+  .card h3:not(:has(small)){font-size:32px}
+  .card p{font-size:14px;margin-bottom:18px}
+  .card .play{align-self:stretch;padding:15px;font-size:16px}
+  nav{width:calc(100vw - 20px);bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;gap:2px;border-radius:20px}
+  nav button{flex:1;font-size:10px;padding:10px 2px;white-space:nowrap}
+  .profile,.settings{padding:22px 16px}
+  .p-name{font-size:30px}
+  .p-actions .play,.p-actions .ghost{flex:1 1 100%}
+  .set-row{flex-wrap:wrap;gap:12px}
+  .vol{flex:1 1 100%}
+  .modalbox{width:100vw;height:100dvh}
+  .empty{padding:50px 10px}
+}
+@media(max-width:380px){
+  .logo{font-size:28px}
+  .subtitle{font-size:7.5px;letter-spacing:.12em}
+  nav button{font-size:9px}
+  .card h3{font-size:24px}
+  .card h3:not(:has(small)){font-size:28px}
+}
+
+/* ================= ИГРА НА ВЕСЬ ЭКРАН ================= */
+.modal.open{padding:0;background:#07050b;backdrop-filter:none}
+.modal .modalbox{position:relative;width:100vw;height:100vh;max-width:none;border:0;border-radius:0;padding:0;background:#07050b}
+@supports(height:100dvh){.modal .modalbox{height:100dvh}}
+.modal .modalbox h2{display:none}
+.modal .gamearea{border-radius:0;background:#07050b}
+.modal .close{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:auto;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,7,15,.45);
+  backdrop-filter:blur(8px);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;opacity:.55;transition:.25s;padding:0}
+.modal .close:hover{opacity:1;background:rgba(10,7,15,.75)}
+#modal:fullscreen{background:#07050b}
+
+/* ---------- Выбор языка ---------- */
+.lang-select{flex:0 1 240px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(20,12,30,.45);color:#f7f1f6;font:14px Montserrat,sans-serif;outline:none;cursor:pointer}
+.lang-select option{background:#241a30;color:#f7f1f6}
+@media(max-width:600px){.lang-select{flex:1 1 100%}}
+/* ---------- Корейский: подходящие шрифты, без наклона ---------- */
+html[lang=ko] body{font-family:Montserrat,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+html[lang=ko] .logo,html[lang=ko] .card h3,html[lang=ko] .section-title,html[lang=ko] .p-name,html[lang=ko] .card h3 small{font-family:"Nanum Myeongjo","Batang","AppleMyungjo","Noto Serif KR",serif;font-style:normal;letter-spacing:0;word-break:keep-all}
+html[lang=ko] .card p,html[lang=ko] .empty{word-break:keep-all}
+
+/* ================= ФИЛЬТРЫ ================= */
+.stories-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filter-btn{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#f7f1f6;font:500 13px Montserrat,sans-serif;cursor:pointer;transition:.25s}
+.filter-btn svg{width:18px;height:18px}
+.filter-btn:hover,.filter-btn[aria-expanded=true]{background:rgba(255,255,255,.2)}
+.filter-btn b{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#ead9ed;color:#201524;font-size:11px;line-height:20px;text-align:center}
+.filter-btn b.on{display:inline-block}
+.filter-panel{margin:0 0 20px;padding:18px 20px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(18px);text-shadow:0 1px 3px rgba(40,20,70,.55);animation:fade .35s ease}
+.filter-panel[hidden],.empty[hidden],.viewer[hidden]{display:none}
+.f-group+.f-group{margin-top:14px}
+.f-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;background:rgba(255,255,255,.06);color:#f7f1f6;font:500 12.5px Montserrat,sans-serif;cursor:pointer;transition:.2s;text-shadow:inherit}
+.chip:hover{background:rgba(255,255,255,.16)}
+.chip.on{background:#ead9ed;border-color:#ead9ed;color:#201524;text-shadow:none}
+.f-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:13px}
+.f-reset{padding:8px 16px}
+.card.hidden-by-filter{display:none}
+
+/* ================= ИСТОРИЙ В РЯДУ ================= */
+:root{--cols:var(--cols-pc,2)}
+@media(max-width:600px){:root{--cols:var(--cols-phone,1)}}
+.app .cards,.app #favCards{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.card{container-type:inline-size}
+/* узкая карточка (3–4 в ряд на ПК или 2 на телефоне) — всё компактнее */
+@container (max-width:330px){
+  .card-head{min-height:0;margin-bottom:6px;gap:4px}
+  .card h3{font-size:20px}
+  .card h3:not(:has(small)){font-size:22px}
+  .card h3 small{font-size:13px}
+  .badge{font-size:9px;letter-spacing:.08em}
+  .card p{font-size:12px;line-height:1.45;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .card .play{padding:10px 12px;font-size:13px;align-self:stretch}
+  .cover{margin-bottom:12px}
+}
+@container (max-width:200px){
+  .card h3{font-size:17px}
+  .card h3:not(:has(small)){font-size:18px}
+  .card h3 small{font-size:11.5px}
+  .card p{font-size:11px;-webkit-line-clamp:4}
+  .card .play{padding:9px 8px;font-size:12px}
+}
+@media(max-width:600px){
+  html.ph2 .cards,html.ph2 #favCards{gap:10px}
+  html.ph2 .card{padding:10px;border-radius:14px}
+  html.ph2 .cover{border-radius:9px}
+  html.ph2 .heart{top:15px;left:15px;width:30px;height:30px}
+  html.ph2 .heart svg{width:17px;height:17px}
+}
+
+/* ---------- переключатель 1/2/3/4 ---------- */
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(20,12,30,.35);border:1px solid rgba(255,255,255,.15)}
+.seg button{min-width:38px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:#f7f1f6;font:600 13px Montserrat,sans-serif;cursor:pointer;transition:.2s}
+.seg button.on{background:#ead9ed;color:#201524}
+
+/* ================= ПРОСМОТР ЗАСТАВКИ ================= */
+.cover{cursor:zoom-in}
+.viewer{position:fixed;inset:0;z-index:45;background:rgba(5,3,9,.94);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;animation:vfade .3s ease}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+.viewer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;cursor:grab;-webkit-user-drag:none}
+.viewer img.dragging{cursor:grabbing}
+.viewer canvas.v-anim{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .1s}
+.viewer canvas.v-anim.on{opacity:1}
+.v-close{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,7,15,.55);backdrop-filter:blur(8px);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.v-hint{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(10,7,15,.55);font-size:12px;opacity:.85;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.v-hint.gone{opacity:0}
+/* статы истории поверх заставки (второй клик по картинке) */
+.v-stats{position:absolute;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;box-sizing:border-box;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .35s}
+.v-stats.on{opacity:1;transform:none}
+.v-stat{display:flex;align-items:center;gap:7px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(10,7,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14px;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.viewer .v-stat img{position:static;transform:none;width:38px;height:38px;cursor:inherit}
+.v-stat b{font-size:17px;margin-left:2px}
+/* карусель серий истории (второе нажатие на заставку) */
+.eps{position:fixed;inset:0;z-index:46;background:#05030a;overflow:hidden;user-select:none;-webkit-user-select:none;animation:vfade .3s ease}
+.eps[hidden]{display:none}
+.eps-back{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(22px) brightness(.62) saturate(1.1);transform:scale(1.06)}
+.eps-track{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(14px,2.5vw,32px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 max(16px,calc(50vw - min(34vw,190px)));box-sizing:border-box;scrollbar-width:none;overscroll-behavior:contain}
+.eps-track::-webkit-scrollbar{display:none}
+.ep{flex:0 0 auto;width:min(68vw,380px);height:min(calc(min(68vw,380px)*4/3),78vh);border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6);border:1px solid rgba(234,217,237,.28);background:#2a2033}
+.ep-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) brightness(.72) saturate(1.1);transform:scale(1.08)}
+.ep-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4vw,44px);line-height:1.1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.eps-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,7,15,.55);backdrop-filter:blur(8px);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.eps-arrow.prev{left:calc(12px + env(safe-area-inset-left))}.eps-arrow.next{right:calc(12px + env(safe-area-inset-right))}
+@media(hover:none),(max-width:600px){.eps-arrow{display:none}}
+@media(max-width:600px){.v-stats{gap:6px;padding:8px}.v-stat{font-size:12px;padding:4px 10px 4px 4px}.viewer .v-stat img{width:30px;height:30px}.v-stat b{font-size:15px}}
+@media(max-width:600px){.filter-panel{padding:14px}.chip{padding:7px 12px;font-size:12px}.stories-head .section-title{margin-bottom:12px}}
+
+/* 3–4 истории в ряду на компьютере — страница шире, чтобы обложки и текст не мельчили */
+@media(min-width:601px){
+  html.pc3 .panel{max-width:1520px}
+  html.pc4 .panel{max-width:1880px}
+  html.pc3 main,html.pc4 main{padding-left:3vw;padding-right:3vw}
+  html.pc3 .profile,html.pc4 .profile,html.pc3 .settings,html.pc4 .settings{max-width:620px}
+}
+
+/* текст карточек и панелей — чистый белый, с чуть более плотной тенью для читаемости на светлом фоне */
+.card,.profile,.settings,.filter-panel,.section-title,.subtitle{color:#fff}
+.card,.profile,.settings,.filter-panel{text-shadow:0 1px 2px rgba(45,20,75,.75),0 0 12px rgba(45,20,75,.45)}
+.card p,.badge,.card h3 small{opacity:1}
+
+/* ---------- «Мобильный дизайн» (включается в Настройках, только на телефоне) ----------
+   Вертикальные заставки (covers/mobile/…), короткое описание (2 строки).
+   Если вертикальной заставки нет — обычная обложка целиком, а вокруг она же, размытая. */
+@media(min-width:601px){.phone-only{display:none!important}}
+@media(max-width:600px){
+  html.mdesign .card{padding:0;min-height:0;border-radius:16px}
+  html.mdesign .card>.cover{aspect-ratio:9/16;margin:0 0 10px;border-radius:0;position:relative;isolation:isolate;overflow:hidden;
+    background-size:contain;background-repeat:no-repeat;background-position:center 40%}
+  html.mphone .cover[data-cover]:not([data-ok]){background-image:none!important}
+  html.mdesign .card>.cover::before{content:"";position:absolute;inset:-24px;background-image:inherit;background-size:cover;background-position:center;filter:blur(18px) brightness(.6)}
+  html.mdesign .card>.cover::after{content:"";position:absolute;inset:0;background-image:inherit;background-size:contain;background-repeat:no-repeat;background-position:center 40%}
+  html.mdesign .card.mposter>.cover{background-size:cover;background-position:center top}
+  html.mdesign .card.mposter>.cover::before,html.mdesign .card.mposter>.cover::after{display:none}
+  html.mdesign .card.mposter h3{display:none}
+  html.mdesign .card>.card-head,html.mdesign .card>p,html.mdesign .card>.play{margin-left:12px;margin-right:12px}
+  html.mdesign .card>.card-head{min-height:0;margin-bottom:4px}
+  html.mdesign .card.mposter>.card-head{margin-bottom:0}
+  html.mdesign .card>p{font-size:12.5px;line-height:1.4;margin-bottom:10px;flex:0 0 auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html.mdesign .card>.play{margin-bottom:12px;margin-top:auto;padding:11px;font-size:14px}
+  html.mdesign .card .heart{top:10px;left:10px}
+}
+
+/* ================= НОВОСТИ ================= */
+.news-btn{position:absolute;z-index:6;top:18px;left:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(18,13,25,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f7f1f6;cursor:pointer;display:grid;place-items:center;opacity:.75;transition:opacity .3s;padding:0;font:700 24px/1 "Cormorant Garamond",Georgia,serif}
+.news-btn:hover,.news-btn.open{opacity:1}
+.news-btn .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff7aa2;box-shadow:0 0 8px #ff7aa2;display:none}
+.news-btn.unread{opacity:1}
+.news-btn.unread .dot{display:block}
+.news-btn.unread{animation:newsShake 3.2s ease-in-out infinite}
+@keyframes newsShake{0%,70%,100%{transform:rotate(0)}73%{transform:rotate(-14deg)}76%{transform:rotate(12deg)}79%{transform:rotate(-10deg)}82%{transform:rotate(8deg)}85%{transform:rotate(-4deg)}88%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.news-btn.unread{animation:none}}
+.splash .news-btn{opacity:0;pointer-events:none}
+.news-list{position:absolute;z-index:7;top:72px;left:18px;width:min(340px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:10px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(18,13,25,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s,transform .3s;text-align:left}
+.news-list.on{opacity:1;transform:none;pointer-events:auto}
+.news-list h4{margin:4px 8px 10px;font:600 13px Montserrat;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.news-item{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border:0;border-radius:12px;background:transparent;color:#f7f1f6;cursor:pointer;text-align:left;font:inherit;transition:background .2s}
+.news-item:hover{background:rgba(255,255,255,.08)}
+.news-item img{width:86px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+.news-item b{display:block;font:600 14px/1.3 Montserrat}
+.news-item small{opacity:.6;font-size:12px}
+.news-item.new b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#ff7aa2;vertical-align:middle}
+.news-view{position:fixed;inset:0;z-index:48;display:grid;place-items:center;background:rgba(10,6,16,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .45s}
+.news-view.on{opacity:1;pointer-events:auto}
+.news-view img{width:75vw;max-height:92vh;object-fit:contain;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55);transform:scale(.94);transition:transform .45s}
+.news-view.on img{transform:none}
+.news-view .v-close{position:absolute}
+@media(max-width:600px){.news-btn{top:12px;left:12px;width:40px;height:40px;font-size:21px}.news-list{top:60px;left:12px}.news-view img{width:auto;max-width:86vw;max-height:82vh}}
+</style>
+<script>
+/* Вид сайта (мобильный дизайн, историй в ряду, яркость) — ставим ДО отрисовки страницы,
+   чтобы на телефоне сразу открывался мобильный дизайн, а не переключался после загрузки */
+(function(){var c={bright:100,pc:2,phone:2,mdesign:true};
+try{var s=JSON.parse(localStorage.getItem('ipm_view')||'{}');for(var k in s)c[k]=s[k]}catch(e){}
+var r=document.documentElement;
+r.style.setProperty('--bright',c.bright/100);r.style.setProperty('--cols-pc',c.pc);r.style.setProperty('--cols-phone',c.phone);
+if(c.bright!==100)r.classList.add('bright');if(c.phone==2)r.classList.add('ph2');
+if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign)r.classList.add('mdesign');
+// телефон + мобильный дизайн: не грузить горизонтальные заставки из разметки, сразу ставится вертикальная
+if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mphone');})();
+</script>
+</head>
+<body class="splash">
+<div class="app"><div class="bg"></div><canvas id="starfield"></canvas>
+<audio id="siteMusic" src="music/site_music.mp3" loop preload="auto"></audio>
+<button class="news-btn" id="newsBtn" title="Новости" aria-label="Новости" data-i18n-attr="title:news.title;aria-label:news.title">!<span class="dot"></span></button>
+<div class="news-list" id="newsList" role="dialog" aria-label="Новости"></div>
+<div class="news-view" id="newsView" aria-hidden="true"><img id="newsImg" alt=""><button class="v-close" id="newsClose" aria-label="Закрыть" data-i18n-attr="aria-label:viewer.close;title:viewer.close">×</button></div>
+<button class="gear" id="gearBtn" title="Настройки" aria-label="Настройки" data-i18n-attr="title:settings.title;aria-label:settings.title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<main>
+<header><h1 class="logo" data-i18n="site.title">Истории параллельных миров</h1><div class="subtitle" data-i18n="site.subtitle">там, где каждая история становится реальностью</div></header>
+<section id="stories" class="view active"><div class="panel">
+<div class="stories-head"><div class="section-title" data-i18n="nav.stories">Истории</div>
+  <button class="filter-btn" id="filterBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="filter.title">Фильтры</span><b id="filterCount"></b></button></div>
+<div class="filter-panel" id="filterPanel" hidden>
+  <div class="f-group"><div class="f-label" data-i18n="filter.status">Статус</div><div class="chips" id="statusChips"></div></div>
+  <div class="f-group"><div class="f-label" data-i18n="filter.genre">Жанр</div><div class="chips" id="genreChips"></div></div>
+  <div class="f-foot"><span id="filterFound"></span><button class="ghost f-reset" id="filterReset" data-i18n="filter.reset">Сбросить</button></div>
+</div>
+<div class="empty" id="filterEmpty" hidden data-i18n="filter.none">Ничего не найдено. Попробуйте другие фильтры.</div>
+<div class="cards" id="storyCards">
+<article class="card" data-id="aliy-rassvet" data-status="ongoing" data-genres="romance drama adventure action academy mystery family magic friends disguise"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_aliy_rassvet.jpg" style="background-image:url('covers/cover_aliy_rassvet.jpg')" role="img" aria-label="Алый рассвет" data-i18n-attr="aria-label:aliy.title"></div><div class="card-head"><h3><span data-i18n="aliy.title">Алый рассвет</span><small data-i18n="aliy.sub">Сорок девять дней</small></h3></div><p data-i18n-html="aliy.desc">Всю жизнь жила в золотой клетке. Что ж, пора её сломать! Но впереди столько тайн и открытий. Первое правило — выжить.</p><button class="play" data-i18n="card.play">Играть</button></article>
+<article class="card" data-id="ten-nadezhdy" data-status="soon" data-genres="romance drama adventure mystery family magic past"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_ten_nadezhdy.jpg" style="background-image:url('covers/cover_ten_nadezhdy.jpg')" role="img" aria-label="Тень надежды" data-i18n-attr="aria-label:ten.title"></div><div class="card-head"><h3 data-i18n="ten.title">Тень надежды</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="ten.desc">Я всегда находила в жизни свет. Но в самые тёмные дни не могла.<br>Воспоминания и надежда — всё, что у меня есть. Пока что…</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="odin-vdoh" data-status="soon" data-genres="romance drama adventure action magic friends disguise asia"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_odin_vdoh.jpg" style="background-image:url('covers/cover_odin_vdoh.jpg')" role="img" aria-label="Один вдох" data-i18n-attr="aria-label:odin.title"></div><div class="card-head"><h3 data-i18n="odin.title">Один вдох</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="odin.desc">Война пришла в мой дом под чужими знамёнами. Между жизнью и смертью — всего один вдох, и мне решать, кем я стану.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="tma-serdca" data-status="soon" data-genres="heavy cruelty romance adventure action past family magic friends disguise humor"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_tma_serdca.jpg" style="background-image:url('covers/cover_tma_serdca.jpg')" role="img" aria-label="Тьма Сердца" data-i18n-attr="aria-label:tma.title"></div><div class="card-head"><h3 data-i18n="tma.title">Тьма Сердца</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="tma.desc">Меня вынудили из своей любимой глуши приехать во дворец. Теперь я — ваша главная проблема. А моя — лицемерный принц.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="za-granyu" data-status="soon" data-genres="romance drama adventure action mystery family magic friends monster lightdark"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_za_granyu.jpg" style="background-image:url('covers/cover_za_granyu.jpg')" role="img" aria-label="За Гранью" data-i18n-attr="aria-label:za.title"></div><div class="card-head"><h3 data-i18n="za.title">За Гранью</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="za.desc">По одну сторону — солнце и родной дом, по другую — тёмный лес, где в замке ждёт чудовище. Один шаг за грань, и пути назад уже не будет.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="feniks" data-status="soon" data-genres="romance cruelty action friends disguise struggle"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_feniks.jpg" style="background-image:url('covers/cover_feniks.jpg')" role="img" aria-label="Феникс" data-i18n-attr="aria-label:feniks.title"></div><div class="card-head"><h3 data-i18n="feniks.title">Феникс</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="feniks.desc">Днём — самая желанная танцовщица столицы, ночью — тень с когтями. Борьба за справедливость даётся тяжело. Каждый восход солнца и луны я умираю и возрождаюсь вновь.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="obuzdat-pamyat" data-status="soon" data-genres="romance drama action mystery magic friends past future"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_obuzdat_pamyat.jpg" style="background-image:url('covers/cover_obuzdat_pamyat.jpg')" role="img" aria-label="Обуздать память" data-i18n-attr="aria-label:obuzdat.title"></div><div class="card-head"><h3 data-i18n="obuzdat.title">Обуздать память</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="obuzdat.desc">В один момент моя память меня подводит и делит на части. Чтобы не потерять себя, мне придётся обуздать память двух жизней.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="nit-dvuh-mirov" data-status="soon" data-genres="romance drama adventure action mystery family magic disguise lightdark"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_nit_dvuh_mirov.jpg" style="background-image:url('covers/cover_nit_dvuh_mirov.jpg')" role="img" aria-label="Нить двух миров" data-i18n-attr="aria-label:nit.title"></div><div class="card-head"><h3 data-i18n="nit.title">Нить двух миров</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="nit.desc">Однажды мне дали мгновение свободы, и я потеряла её в будущем. Но и многое обрела…<br>Он — источник моих проблем, но появляется в самый нужный момент.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="verny-shram" data-status="soon" data-genres="romance cruelty drama action family friends past heavy lightdark struggle"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_verny_shram.jpg" style="background-image:url('covers/cover_verny_shram.jpg')" role="img" aria-label="Верный Шрам" data-i18n-attr="aria-label:shram.title"></div><div class="card-head"><h3 data-i18n="shram.title">Верный Шрам</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="shram.desc">Когда теряешь всё в один миг и тебе навязывают чужую жизнь, остаётся два варианта: или бороться, или приспособиться. Но я найду третий.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="gorod-zabvenia-i-vozmezdia" data-status="soon" data-genres="adventure academy mystery magic friends past humor"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_gorod_zabvenia_i_vozmezdia.jpg" style="background-image:url('covers/cover_gorod_zabvenia_i_vozmezdia.jpg')" role="img" aria-label="Город Забвения и Возмездия" data-i18n-attr="aria-label:gorod.title"></div><div class="card-head"><h3 data-i18n="gorod.title">Город Забвения и Возмездия</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="gorod.desc">Когда в жизни одни проблемы — принимаешь их как данность. Но бывает, узнаёшь то, что переворачивает всю твою жизнь с ног на голову. Хотя, казалось бы, что может случиться…</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="dikiy-bereg" data-status="soon" data-genres="romance adventure action mystery friends"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_dikiy_bereg.jpg" style="background-image:url('covers/cover_dikiy_bereg.jpg')" role="img" aria-label="Дикий берег" data-i18n-attr="aria-label:dikiy.title"></div><div class="card-head"><h3 data-i18n="dikiy.title">Дикий берег</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="dikiy.desc">Корабль, незнакомый берег и вулкан на горизонте. Здесь чужие законы, и выжить можно, только если найти своих.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="nastoyaschee-volshebstvo" data-status="soon" data-genres="family"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_nastoyaschee_volshebstvo.jpg" style="background-image:url('covers/cover_nastoyaschee_volshebstvo.jpg')" role="img" aria-label="Настоящее Волшебство" data-i18n-attr="aria-label:nv.title"></div><div class="card-head"><h3 data-i18n="nv.title">Настоящее Волшебство</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="nv.desc">Сборник коротких историй о главной магии в жизни — семья, друзья, любовь, мечты. Всё прекрасное — просто!</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="dar-zhizni" data-status="soon" data-genres=""><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_dar_zhizni.jpg" style="background-image:url('covers/cover_dar_zhizni.jpg')" role="img" aria-label="Дар жизни" data-i18n-attr="aria-label:dar.title"></div><div class="card-head"><h3 data-i18n="dar.title">Дар жизни</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="dar.desc">Когда-то в детстве я сделала глупость, и теперь мне предстоит за неё ответить.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="istoriya-14" data-status="soon" data-genres="family romance drama mystery"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_istoriya_14.jpg" style="background-image:url('covers/cover_istoriya_14.jpg')" role="img" aria-label="Последний цветок" data-i18n-attr="aria-label:s14.title"></div><div class="card-head"><h3 data-i18n="s14.title">Последний цветок</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="s14.desc">Я случайно узнала о тайном замысле убийства короля прямо перед объявлением о нежеланной свадьбе. Поставив условие, отправилась спасать королевство по следам заговорщиков. Но оказалось, что узнаю тайны и о себе.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="probuzhdenie" data-status="soon" data-genres="superheroes family magic humor drama"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_probuzhdenie.jpg" style="background-image:url('covers/cover_probuzhdenie.jpg')" role="img" aria-label="Пробуждение" data-i18n-attr="aria-label:prob.title"></div><div class="card-head"><h3 data-i18n="prob.title">Пробуждение</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="prob.desc">Я завидовала своей сестре и другим супергероям из-за их сил. Но однажды я стала одной из них, и зависти больше не осталось.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+<article class="card" data-id="zolotye-okovy" data-status="soon" data-genres="adult"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_zolotye_okovy.jpg" style="background-image:url('covers/cover_zolotye_okovy.jpg')" role="img" aria-label="Золотые оковы" data-i18n-attr="aria-label:s17.title"></div><div class="card-head"><h3 data-i18n="s17.title">Золотые оковы</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="s17.desc">Древней Грецией правит сила, власть, золото, разврат... Но всем всё вернётся сполна и по справедливости.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
+</div></div></section>
+<section id="profile" class="view"><div class="panel"><div class="section-title" data-i18n="nav.profile">Профиль</div>
+<div class="profile">
+  <div class="avatar" id="avatar" title="Сменить фото" data-i18n-attr="title:profile.changePhoto"><span id="avatarLetter">✦</span><div class="hint" data-i18n="profile.changePhoto">Сменить фото</div></div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+  <h2 class="p-name" id="pName">Путешественница</h2>
+  <div class="p-status" id="pStatus">Расскажите о себе</div>
+  <form class="p-form" id="pForm" autocomplete="off">
+    <div><label for="nameInput" data-i18n="profile.name">Имя</label><input type="text" id="nameInput" maxlength="30" placeholder="Как вас зовут?" data-i18n-attr="placeholder:profile.namePh"></div>
+    <div><label for="statusInput" data-i18n="profile.status">Статус</label><input type="text" id="statusInput" maxlength="80" placeholder="Например: в поисках своей истории" data-i18n-attr="placeholder:profile.statusPh"></div>
+    <div class="p-actions">
+      <button type="submit" class="play" data-i18n="profile.save">Сохранить</button>
+      <button type="button" class="ghost" id="adjustPhoto" data-i18n="profile.adjust">Настроить область фото</button>
+      <button type="button" class="ghost" id="removePhoto" data-i18n="profile.remove">Убрать фото</button>
+    </div>
+    <div class="saved" id="savedMsg" data-i18n="profile.saved">Профиль сохранён ✦</div>
+  </form>
+  <div class="account" id="account">
+    <div class="acc-title" data-i18n="acc.title">Аккаунт</div>
+    <div class="acc-sub" id="accSub">Войдите, чтобы профиль, избранное, статы и сохранения игр были на всех ваших устройствах.</div>
+    <form class="p-form" id="accForm" autocomplete="on">
+      <div><label for="accLogin" data-i18n="acc.login">Логин</label><input type="text" id="accLogin" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+      <div><label for="accPass" data-i18n="acc.password">Пароль</label><input type="password" id="accPass" maxlength="64" autocomplete="current-password"></div>
+      <div class="p-actions"><button type="submit" class="play" data-i18n="acc.signin">Войти</button><button type="button" class="ghost" id="accSignUp" data-i18n="acc.signup">Создать аккаунт</button></div>
+    </form>
+    <div id="accIn" hidden>
+      <div class="acc-who"><span data-i18n="acc.as">Вы вошли как</span> <b id="accWho"></b></div>
+      <div class="acc-sync" id="accSync"></div>
+      <div class="p-actions" id="accBtns"><button type="button" class="ghost" id="accEdit" data-i18n="acc.edit">Изменить логин или пароль</button><button type="button" class="ghost" id="accOut" data-i18n="acc.signout">Выйти</button></div>
+      <form class="p-form" id="accChange" autocomplete="off" hidden>
+        <div><label for="accNewLogin" data-i18n="acc.newLogin">Новый логин</label><input type="text" id="accNewLogin" maxlength="24" autocapitalize="off" spellcheck="false"></div>
+        <div><label for="accNewPass" data-i18n="acc.newPass">Новый пароль</label><input type="password" id="accNewPass" maxlength="64" autocomplete="new-password"></div>
+        <div class="p-actions"><button type="submit" class="play" data-i18n="acc.saveChanges">Сохранить</button><button type="button" class="ghost" id="accCancel" data-i18n="crop.cancel">Отмена</button></div>
+      </form>
+    </div>
+    <div class="acc-msg" id="accMsg"></div>
+  </div>
+</div>
+</div></section>
+<section id="scenes" class="view"><div class="panel"><div class="section-title" data-i18n="nav.scenes">Кат-сцены</div><div class="empty" data-i18n="scenes.empty">Здесь будут собираться просмотренные кат-сцены.</div></div></section>
+<section id="features" class="view"><div class="panel"><div class="section-title" data-i18n="nav.features">Функции</div><div class="empty" data-i18n="features.empty">Дополнительные функции проекта.</div></div></section>
+<section id="favorites" class="view"><div class="panel"><div class="section-title" data-i18n="nav.favorites">Избранное</div><div class="cards" id="favCards"></div><div class="empty" id="favEmpty" data-i18n-html="favorites.empty">Здесь будут ваши любимые истории.<br>Нажмите ♡ на карточке истории, чтобы добавить её сюда.</div></div></section>
+<section id="settings" class="view"><div class="panel"><div class="section-title" data-i18n="settings.title">Настройки</div>
+<div class="settings">
+  <div class="set-row"><div><div class="set-title" data-i18n="settings.language">Язык</div></div>
+    <select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-attr="aria-label:settings.language">
+      <option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ko">한국어</option>
+    </select></div>
+  <div class="set-row"><div><div class="set-title" data-i18n="settings.music">Музыка сайта</div><div class="set-sub" data-i18n="settings.musicSub">Тихая фоновая мелодия</div></div>
+    <label class="switch"><input type="checkbox" id="musicOn"><span></span></label></div>
+  <div class="set-row" id="volRow"><div><div class="set-title" data-i18n="settings.volume">Громкость</div></div>
+    <div class="vol"><input type="range" id="musicVol" min="0" max="100" step="1" aria-label="Громкость музыки" data-i18n-attr="aria-label:settings.volume"><output id="volOut"></output></div></div>
+  <div class="set-row"><div><div class="set-title" data-i18n="settings.brightness">Яркость</div><div class="set-sub" data-i18n="settings.brightnessSub">Яркость фона сайта</div></div>
+    <div class="vol"><input type="range" id="brightRange" min="50" max="150" step="5" aria-label="Яркость" data-i18n-attr="aria-label:settings.brightness"><output id="brightOut"></output></div></div>
+  <div class="set-row"><div><div class="set-title" data-i18n="settings.perRow">Историй в ряду</div><div class="set-sub" data-i18n="settings.pc">На компьютере</div></div>
+    <div class="seg" id="colsPc"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+  <div class="set-row"><div><div class="set-title" data-i18n="settings.perRow">Историй в ряду</div><div class="set-sub" data-i18n="settings.phone">На телефоне</div></div>
+    <div class="seg" id="colsPhone"><button data-v="1">1</button><button data-v="2">2</button></div></div>
+  <div class="set-row phone-only"><div><div class="set-title" data-i18n="settings.mdesign">Мобильный дизайн</div><div class="set-sub" data-i18n="settings.mdesignSub">Вертикальные заставки и короткое описание историй</div></div>
+    <label class="switch"><input type="checkbox" id="mdesignOn"><span></span></label></div>
+</div></div></section>
+</main>
+<nav>
+<button class="active" data-view="stories" data-i18n="nav.stories">Истории</button><button data-view="profile" data-i18n="nav.profile">Профиль</button><button data-view="scenes" data-i18n="nav.scenes">Кат-сцены</button><button data-view="features" data-i18n="nav.features">Функции</button><button data-view="favorites" data-i18n="nav.favorites">Избранное</button>
+</nav>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Войти на сайт" data-i18n-attr="aria-label:intro.enter"><div class="logo" data-i18n="site.title">Истории параллельных миров</div><div class="tap" data-i18n="intro.tap">коснитесь экрана</div></div>
+<div class="viewer" id="viewer" hidden>
+  <img id="viewerImg" alt="" draggable="false">
+  <button class="v-close" id="viewerClose" aria-label="Закрыть" data-i18n-attr="aria-label:viewer.close;title:viewer.close">×</button>
+  <div class="v-stats" id="viewerStats"></div>
+  <div class="v-hint" id="viewerHint" data-i18n="viewer.hint">Колёсико мыши или два пальца — приблизить</div>
+</div>
+<div class="eps" id="eps" hidden>
+  <div class="eps-back" id="epsBack"></div>
+  <div class="eps-track" id="epsTrack"></div>
+  <button class="eps-arrow prev" id="epsPrev" aria-label="‹">‹</button><button class="eps-arrow next" id="epsNext" aria-label="›">›</button>
+  <button class="v-close" id="epsClose" aria-label="Закрыть" data-i18n-attr="aria-label:viewer.close;title:viewer.close">×</button>
+</div>
+<div id="cropModal" class="modal"><div class="cropbox">
+  <h2 data-i18n="crop.title">Область фото</h2>
+  <div class="crop-area" id="cropArea"><canvas id="cropCanvas" width="600" height="600"></canvas><div class="crop-ring"></div></div>
+  <input type="range" class="crop-zoom" id="cropZoom" min="1" max="4" step="0.01" value="1" aria-label="Приближение" data-i18n-attr="aria-label:crop.zoom">
+  <p class="crop-hint" data-i18n="crop.hint">Перетащите фото, чтобы выбрать область. Приблизьте ползунком или колёсиком мыши.</p>
+  <div class="p-actions"><button type="button" class="play" id="cropOk" data-i18n="crop.ok">Готово</button><button type="button" class="ghost" id="cropCancel" data-i18n="crop.cancel">Отмена</button></div>
+</div></div>
+<div id="modal" class="modal"><div class="modalbox"><button class="close" onclick="closeGame()" aria-label="Закрыть игру" title="Закрыть игру" data-i18n-attr="aria-label:game.close;title:game.close">×</button><h2 data-i18n="aliy.title">Алый рассвет</h2><div class="gamearea"><iframe id="gameframe" title="Алый рассвет" data-i18n-attr="title:aliy.title" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ================= ЯЗЫКИ =================
+   Все тексты сайта на пяти языках. Язык выбирается в Настройках и запоминается.
+   Заставки историй: covers/<язык>/<файл>.jpg (например covers/en/cover_aliy_rassvet.jpg).
+   Если заставки на нужном языке нет — показывается русская из папки covers. */
+var I18N={"ru": {"site.title": "Истории параллельных миров", "site.subtitle": "там, где каждая история становится реальностью", "nav.stories": "Истории", "nav.profile": "Профиль", "nav.scenes": "Кат-сцены", "nav.features": "Функции", "nav.favorites": "Избранное", "card.play": "Играть", "card.soon": "Скоро", "card.soonBadge": "История скоро появится", "aliy.title": "Алый рассвет", "aliy.sub": "Сорок девять дней", "aliy.desc": "Всю жизнь жила в золотой клетке. Что ж, пора её сломать! Но впереди столько тайн и открытий. Первое правило — выжить.", "ten.title": "Тень надежды", "ten.desc": "Я всегда находила в жизни свет. Но в самые тёмные дни не могла.<br>Воспоминания и надежда — всё, что у меня есть. Пока что…", "odin.title": "Один вдох", "odin.desc": "Война пришла в мой дом под чужими знамёнами. Между жизнью и смертью — всего один вдох, и мне решать, кем я стану.", "za.title": "За Гранью", "za.desc": "По одну сторону — солнце и родной дом, по другую — тёмный лес, где в замке ждёт чудовище. Один шаг за грань, и пути назад уже не будет.", "gorod.title": "Город Забвения и Возмездия", "gorod.desc": "Когда в жизни одни проблемы — принимаешь их как данность. Но бывает, узнаёшь то, что переворачивает всю твою жизнь с ног на голову. Хотя, казалось бы, что может случиться…", "dikiy.title": "Дикий берег", "dikiy.desc": "Корабль, незнакомый берег и вулкан на горизонте. Здесь чужие законы, и выжить можно, только если найти своих.", "fav.add": "В избранное", "fav.remove": "Убрать из избранного", "favorites.empty": "Здесь будут ваши любимые истории.<br>Нажмите ♡ на карточке истории, чтобы добавить её сюда.", "scenes.empty": "Здесь будут собираться просмотренные кат-сцены.", "features.empty": "Дополнительные функции проекта.", "profile.changePhoto": "Сменить фото", "profile.defaultName": "Путешественница", "profile.defaultStatus": "Расскажите о себе", "profile.name": "Имя", "profile.namePh": "Как вас зовут?", "profile.status": "Статус", "profile.statusPh": "Например: в поисках своей истории", "profile.save": "Сохранить", "profile.adjust": "Настроить область фото", "profile.remove": "Убрать фото", "profile.saved": "Профиль сохранён ✦", "profile.saveError": "Не удалось сохранить: фото слишком большое или браузер запрещает хранение.", "crop.title": "Область фото", "crop.zoom": "Приближение", "crop.hint": "Перетащите фото, чтобы выбрать область. Приблизьте ползунком или колёсиком мыши.", "crop.ok": "Готово", "crop.cancel": "Отмена", "settings.title": "Настройки", "settings.language": "Язык", "settings.music": "Музыка сайта", "settings.musicSub": "Тихая фоновая мелодия", "settings.volume": "Громкость", "intro.tap": "коснитесь экрана", "intro.enter": "Войти на сайт", "game.close": "Закрыть игру", "tma.title": "Тьма Сердца", "tma.desc": "Меня вынудили из своей любимой глуши приехать во дворец. Теперь я — ваша главная проблема. А моя — лицемерный принц.", "feniks.title": "Феникс", "feniks.desc": "Днём — самая желанная танцовщица столицы, ночью — тень с когтями. Борьба за справедливость даётся тяжело. Каждый восход солнца и луны я умираю и возрождаюсь вновь.", "obuzdat.title": "Обуздать память", "obuzdat.desc": "В один момент моя память меня подводит и делит на части. Чтобы не потерять себя, мне придётся обуздать память двух жизней.", "nit.title": "Нить двух миров", "nit.desc": "Однажды мне дали мгновение свободы, и я потеряла её в будущем. Но и многое обрела…<br>Он — источник моих проблем, но появляется в самый нужный момент.", "filter.title": "Фильтры", "filter.status": "Статус", "filter.genre": "Жанр", "filter.reset": "Сбросить", "filter.found": "Найдено историй: {n}", "filter.none": "Ничего не найдено. Попробуйте другие фильтры.", "status.ongoing": "Выходит", "status.soon": "Ожидается", "status.done": "Завершена", "genre.romance": "Романтика", "genre.drama": "Драма", "genre.adventure": "Приключения", "genre.action": "Экшен", "genre.academy": "Академия", "genre.mystery": "Тайны", "genre.family": "Семья", "genre.magic": "Магия", "genre.friends": "Друзья", "genre.disguise": "Маскировка", "genre.past": "Прошлое", "genre.asia": "Азия", "genre.heavy": "Тяжёлые темы", "genre.cruelty": "Жестокость", "genre.humor": "Юмор", "genre.monster": "Монстр", "genre.lightdark": "Свет и тьма", "genre.struggle": "Борьба", "genre.future": "Будущее", "genre.superheroes": "Супергерои", "genre.adult": "Для взрослых", "settings.brightness": "Яркость", "settings.brightnessSub": "Яркость фона сайта", "settings.perRow": "Историй в ряду", "settings.pc": "На компьютере", "settings.phone": "На телефоне", "acc.title": "Аккаунт", "acc.sub": "Войдите, чтобы профиль, избранное, статы и сохранения игр были на всех ваших устройствах.", "acc.subIn": "Всё сохраняется в аккаунте и подтягивается на других устройствах.", "acc.login": "Логин", "acc.password": "Пароль", "acc.signin": "Войти", "acc.signup": "Создать аккаунт", "acc.as": "Вы вошли как", "acc.newLogin": "Новый логин", "acc.newPass": "Новый пароль", "acc.saveChanges": "Сохранить", "acc.signout": "Выйти", "acc.offline": "Вход сейчас недоступен — нет связи с сервером.", "acc.fill": "Введите логин и пароль.", "acc.wait": "Подождите…", "acc.wrong": "Неверный логин или пароль.", "acc.signedIn": "Вы вошли ✦", "acc.badLogin": "Логин: от 3 до 24 символов — буквы, цифры, точка, дефис или _.", "acc.shortPass": "Пароль — не короче 6 символов.", "acc.taken": "Такой логин уже занят.", "acc.err": "Не получилось. Попробуйте ещё раз.", "acc.created": "Аккаунт создан ✦", "acc.changed": "Изменения сохранены ✦", "acc.signedOut": "Вы вышли из аккаунта.", "acc.syncing": "Сохраняем в аккаунт…", "acc.synced": "Всё сохранено в аккаунте ✦", "acc.syncErr": "Не удалось сохранить в аккаунт — попробуем позже.", "settings.mdesign": "Мобильный дизайн", "settings.mdesignSub": "Вертикальные заставки и короткое описание историй", "viewer.close": "Закрыть", "viewer.hint": "Колёсико мыши или два пальца — приблизить", "viewer.statsHint": "Нажмите на картинку — статы истории", "news.title": "Новости", "news.all": "Все новости", "news.n0": "Первая история «Алый рассвет» доступна к прочтению", "news.n1": "Новые истории: Тень надежды и Тьма Сердца", "news.n2": "С Новым годом!", "stat.dark": "Тьма", "stat.life": "Жизнь", "stat.clear": "Ясно", "stat.fog": "Туманно", "viewer.open": "Открыть заставку", "shram.title": "Верный Шрам", "shram.desc": "Когда теряешь всё в один миг и тебе навязывают чужую жизнь, остаётся два варианта: или бороться, или приспособиться. Но я найду третий.", "nv.title": "Настоящее Волшебство", "nv.desc": "Сборник коротких историй о главной магии в жизни — семья, друзья, любовь, мечты. Всё прекрасное — просто!", "ep.name": "Серия {n}", "viewer.epsHint": "Нажмите ещё раз — серии истории", "dar.title": "Дар жизни", "dar.desc": "Когда-то в детстве я сделала глупость, и теперь мне предстоит за неё ответить.", "acc.edit": "Изменить логин или пароль", "prob.title": "Пробуждение", "prob.desc": "Я завидовала своей сестре и другим супергероям из-за их сил. Но однажды я стала одной из них, и зависти больше не осталось.", "s14.title": "Последний цветок", "s14.desc": "Я случайно узнала о тайном замысле убийства короля прямо перед объявлением о нежеланной свадьбе. Поставив условие, отправилась спасать королевство по следам заговорщиков. Но оказалось, что узнаю тайны и о себе.", "s17.title": "Золотые оковы", "s17.desc": "Древней Грецией правит сила, власть, золото, разврат... Но всем всё вернётся сполна и по справедливости."}, "en": {"site.title": "Tales of Parallel Worlds", "site.subtitle": "where every story becomes reality", "nav.stories": "Stories", "nav.profile": "Profile", "nav.scenes": "Cutscenes", "nav.features": "Features", "nav.favorites": "Favorites", "card.play": "Play", "card.soon": "Soon", "card.soonBadge": "Coming soon", "aliy.title": "Scarlet Dawn", "aliy.sub": "Forty-Nine Days", "aliy.desc": "I've spent my whole life in a golden cage. Well, it's time to break it! But so many secrets and discoveries lie ahead. Rule number one: survive.", "ten.title": "Shadow of Hope", "ten.desc": "I always found the light in life. But in the darkest days, I couldn't.<br>Memories and hope are all I have. For now…", "odin.title": "One Breath", "odin.desc": "War came to my home under foreign banners. Between life and death there is only one breath — and I decide who I will become.", "za.title": "Beyond the Edge", "za.desc": "On one side, sunshine and home; on the other, a dark forest where a monster waits in its castle. One step beyond the edge, and there is no turning back.", "gorod.title": "The City of Oblivion and Retribution", "gorod.desc": "When life is nothing but problems, you accept them as a given. But sometimes you learn something that turns your whole life upside down. And yet, what could possibly happen…", "dikiy.title": "Wild Shore", "dikiy.desc": "A ship, an unknown shore and a volcano on the horizon. Strange laws rule here, and you can only survive by finding your own people.", "fav.add": "Add to favorites", "fav.remove": "Remove from favorites", "favorites.empty": "Your favorite stories will appear here.<br>Tap ♡ on a story card to add it.", "scenes.empty": "Cutscenes you've watched will be collected here.", "features.empty": "Additional project features.", "profile.changePhoto": "Change photo", "profile.defaultName": "Traveler", "profile.defaultStatus": "Tell us about yourself", "profile.name": "Name", "profile.namePh": "What's your name?", "profile.status": "Status", "profile.statusPh": "e.g. searching for my story", "profile.save": "Save", "profile.adjust": "Adjust photo area", "profile.remove": "Remove photo", "profile.saved": "Profile saved ✦", "profile.saveError": "Couldn't save: the photo is too large or the browser blocks storage.", "crop.title": "Photo area", "crop.zoom": "Zoom", "crop.hint": "Drag the photo to choose the area. Zoom with the slider or mouse wheel.", "crop.ok": "Done", "crop.cancel": "Cancel", "settings.title": "Settings", "settings.language": "Language", "settings.music": "Site music", "settings.musicSub": "Soft background melody", "settings.volume": "Volume", "intro.tap": "tap the screen", "intro.enter": "Enter the site", "game.close": "Close game", "tma.title": "Darkness of the Heart", "tma.desc": "I was forced to leave my beloved backwoods and come to the palace. Now I'm your biggest problem. And mine is a hypocritical prince.", "feniks.title": "Phoenix", "feniks.desc": "By day, the most desired dancer in the capital; by night, a shadow with claws. The fight for justice is hard. With every rising of the sun and the moon, I die and am reborn.", "obuzdat.title": "Taming Memory", "obuzdat.desc": "In a single moment, my memory fails me and splits me into pieces. To keep from losing myself, I must tame the memory of two lives.", "nit.title": "Thread of Two Worlds", "nit.desc": "Once I was given a moment of freedom, and I lost it in the future. But I gained so much, too…<br>He is the source of my troubles, yet he always appears at just the right moment.", "filter.title": "Filters", "filter.status": "Status", "filter.genre": "Genre", "filter.reset": "Reset", "filter.found": "Stories found: {n}", "filter.none": "Nothing found. Try other filters.", "status.ongoing": "Ongoing", "status.soon": "Coming soon", "status.done": "Completed", "genre.romance": "Romance", "genre.drama": "Drama", "genre.adventure": "Adventure", "genre.action": "Action", "genre.academy": "Academy", "genre.mystery": "Mysteries", "genre.family": "Family", "genre.magic": "Magic", "genre.friends": "Friends", "genre.disguise": "Disguise", "genre.past": "The past", "genre.asia": "Asia", "genre.heavy": "Heavy themes", "genre.cruelty": "Violence", "genre.humor": "Humor", "genre.monster": "Monster", "genre.lightdark": "Light and dark", "genre.struggle": "Struggle", "genre.future": "The future", "genre.superheroes": "Superheroes", "genre.adult": "For Adults", "settings.brightness": "Brightness", "settings.brightnessSub": "Site background brightness", "settings.perRow": "Stories per row", "settings.pc": "On a computer", "settings.phone": "On a phone", "acc.title": "Account", "acc.sub": "Sign in to keep your profile, favorites, stats and game saves on all your devices.", "acc.subIn": "Everything is saved to your account and appears on your other devices.", "acc.login": "Login", "acc.password": "Password", "acc.signin": "Sign in", "acc.signup": "Create account", "acc.as": "Signed in as", "acc.newLogin": "New login", "acc.newPass": "New password", "acc.saveChanges": "Save", "acc.signout": "Sign out", "acc.offline": "Sign-in is unavailable right now — no connection to the server.", "acc.fill": "Enter your login and password.", "acc.wait": "Please wait…", "acc.wrong": "Wrong login or password.", "acc.signedIn": "Signed in ✦", "acc.badLogin": "Login: 3–24 characters — letters, digits, dot, hyphen or _.", "acc.shortPass": "Password must be at least 6 characters.", "acc.taken": "This login is already taken.", "acc.err": "Something went wrong. Please try again.", "acc.created": "Account created ✦", "acc.changed": "Changes saved ✦", "acc.signedOut": "You have signed out.", "acc.syncing": "Saving to your account…", "acc.synced": "Everything is saved to your account ✦", "acc.syncErr": "Could not save to your account — will retry later.", "settings.mdesign": "Mobile design", "settings.mdesignSub": "Vertical covers and short story descriptions", "viewer.close": "Close", "viewer.hint": "Mouse wheel or two fingers to zoom", "viewer.statsHint": "Tap the picture to see story stats", "news.title": "News", "news.all": "All news", "news.n0": "The first story, Scarlet Dawn, is now available to read", "news.n1": "New stories: Shadow of Hope and Darkness of the Heart", "news.n2": "Happy New Year!", "stat.dark": "Darkness", "stat.life": "Life", "stat.clear": "Clear", "stat.fog": "Misty", "viewer.open": "Open cover", "shram.title": "Faithful Scar", "shram.desc": "When you lose everything in an instant and someone else's life is forced upon you, there are two options left: fight or adapt. But I will find a third.", "nv.title": "Real Magic", "nv.desc": "A collection of short stories about the greatest magic in life — family, friends, love and dreams. Everything beautiful is simple!", "ep.name": "Episode {n}", "viewer.epsHint": "Tap again to see the episodes", "dar.title": "The Gift of Life", "dar.desc": "Once, as a child, I did something foolish — and now I have to answer for it.", "acc.edit": "Change login or password", "prob.title": "Awakening", "prob.desc": "I envied my sister and the other superheroes for their powers. But one day I became one of them, and the envy was gone.", "s14.title": "The Last Flower", "s14.desc": "I accidentally learned of a secret plot to kill the king right before the announcement of an unwanted wedding. Setting a condition, I set off to save the kingdom on the conspirators' trail. But it turned out I would uncover secrets about myself, too.", "s17.title": "Golden Shackles", "s17.desc": "Ancient Greece is ruled by strength, power, gold and debauchery... But everyone will get what they deserve, in full and in fairness."}, "es": {"site.title": "Historias de mundos paralelos", "site.subtitle": "donde cada historia se hace realidad", "nav.stories": "Historias", "nav.profile": "Perfil", "nav.scenes": "Escenas", "nav.features": "Funciones", "nav.favorites": "Favoritos", "card.play": "Jugar", "card.soon": "Pronto", "card.soonBadge": "Próximamente", "aliy.title": "Amanecer escarlata", "aliy.sub": "Cuarenta y nueve días", "aliy.desc": "Toda mi vida he vivido en una jaula de oro. ¡Pues ha llegado la hora de romperla! Pero me esperan tantos secretos y descubrimientos… Primera regla: sobrevivir.", "ten.title": "La sombra de la esperanza", "ten.desc": "Siempre encontraba la luz en la vida. Pero en los días más oscuros no pude.<br>Los recuerdos y la esperanza son todo lo que tengo. Por ahora…", "odin.title": "Un solo aliento", "odin.desc": "La guerra llegó a mi hogar bajo estandartes extranjeros. Entre la vida y la muerte solo hay un aliento, y yo decido en quién me convertiré.", "za.title": "Más allá del límite", "za.desc": "A un lado, el sol y mi hogar; al otro, un bosque oscuro donde un monstruo aguarda en su castillo. Un paso más allá del límite y ya no habrá vuelta atrás.", "gorod.title": "Ciudad del Olvido y Retribución", "gorod.desc": "Cuando la vida no es más que problemas, los aceptas como algo normal. Pero a veces descubres algo que pone tu vida patas arriba. Aunque, ¿qué podría pasar…?", "dikiy.title": "Costa Salvaje", "dikiy.desc": "Un barco, una costa desconocida y un volcán en el horizonte. Aquí rigen leyes ajenas, y solo sobrevivirás si encuentras a los tuyos.", "fav.add": "Añadir a favoritos", "fav.remove": "Quitar de favoritos", "favorites.empty": "Aquí aparecerán tus historias favoritas.<br>Pulsa ♡ en una historia para añadirla.", "scenes.empty": "Aquí se reunirán las escenas que hayas visto.", "features.empty": "Funciones adicionales del proyecto.", "profile.changePhoto": "Cambiar foto", "profile.defaultName": "Viajera", "profile.defaultStatus": "Cuéntanos sobre ti", "profile.name": "Nombre", "profile.namePh": "¿Cómo te llamas?", "profile.status": "Estado", "profile.statusPh": "Por ejemplo: en busca de mi historia", "profile.save": "Guardar", "profile.adjust": "Ajustar la foto", "profile.remove": "Quitar foto", "profile.saved": "Perfil guardado ✦", "profile.saveError": "No se pudo guardar: la foto es demasiado grande o el navegador bloquea el almacenamiento.", "crop.title": "Área de la foto", "crop.zoom": "Zoom", "crop.hint": "Arrastra la foto para elegir el área. Acerca con el control deslizante o la rueda del ratón.", "crop.ok": "Listo", "crop.cancel": "Cancelar", "settings.title": "Ajustes", "settings.language": "Idioma", "settings.music": "Música del sitio", "settings.musicSub": "Melodía de fondo suave", "settings.volume": "Volumen", "intro.tap": "toca la pantalla", "intro.enter": "Entrar al sitio", "game.close": "Cerrar juego", "tma.title": "Oscuridad del corazón", "tma.desc": "Me obligaron a dejar mi querido rincón perdido y venir al palacio. Ahora soy vuestro mayor problema. Y el mío, un príncipe hipócrita.", "feniks.title": "Fénix", "feniks.desc": "De día, la bailarina más deseada de la capital; de noche, una sombra con garras. La lucha por la justicia es dura. Con cada salida del sol y de la luna, muero y renazco.", "obuzdat.title": "Domar la memoria", "obuzdat.desc": "En un instante, mi memoria me traiciona y me divide en pedazos. Para no perderme, tendré que domar la memoria de dos vidas.", "nit.title": "El hilo de dos mundos", "nit.desc": "Una vez me dieron un instante de libertad, y lo perdí en el futuro. Pero también gané mucho…<br>Él es la fuente de mis problemas, pero aparece justo en el momento preciso.", "filter.title": "Filtros", "filter.status": "Estado", "filter.genre": "Género", "filter.reset": "Restablecer", "filter.found": "Historias encontradas: {n}", "filter.none": "No se encontró nada. Prueba con otros filtros.", "status.ongoing": "En curso", "status.soon": "Próximamente", "status.done": "Completada", "genre.romance": "Romance", "genre.drama": "Drama", "genre.adventure": "Aventura", "genre.action": "Acción", "genre.academy": "Academia", "genre.mystery": "Misterios", "genre.family": "Familia", "genre.magic": "Magia", "genre.friends": "Amigos", "genre.disguise": "Disfraz", "genre.past": "El pasado", "genre.asia": "Asia", "genre.heavy": "Temas difíciles", "genre.cruelty": "Violencia", "genre.humor": "Humor", "genre.monster": "Monstruo", "genre.lightdark": "Luz y oscuridad", "genre.struggle": "Lucha", "genre.future": "El futuro", "genre.superheroes": "Superhéroes", "genre.adult": "Para adultos", "settings.brightness": "Brillo", "settings.brightnessSub": "Brillo del fondo del sitio", "settings.perRow": "Historias por fila", "settings.pc": "En el ordenador", "settings.phone": "En el móvil", "acc.title": "Cuenta", "acc.sub": "Inicia sesión para tener tu perfil, favoritos, estadísticas y partidas en todos tus dispositivos.", "acc.subIn": "Todo se guarda en tu cuenta y aparece en tus otros dispositivos.", "acc.login": "Usuario", "acc.password": "Contraseña", "acc.signin": "Entrar", "acc.signup": "Crear cuenta", "acc.as": "Has entrado como", "acc.newLogin": "Nuevo usuario", "acc.newPass": "Nueva contraseña", "acc.saveChanges": "Guardar", "acc.signout": "Salir", "acc.offline": "No se puede entrar ahora: no hay conexión con el servidor.", "acc.fill": "Introduce usuario y contraseña.", "acc.wait": "Espera…", "acc.wrong": "Usuario o contraseña incorrectos.", "acc.signedIn": "Has entrado ✦", "acc.badLogin": "Usuario: de 3 a 24 caracteres — letras, números, punto, guion o _.", "acc.shortPass": "La contraseña debe tener al menos 6 caracteres.", "acc.taken": "Ese usuario ya existe.", "acc.err": "Algo salió mal. Inténtalo de nuevo.", "acc.created": "Cuenta creada ✦", "acc.changed": "Cambios guardados ✦", "acc.signedOut": "Has cerrado sesión.", "acc.syncing": "Guardando en tu cuenta…", "acc.synced": "Todo está guardado en tu cuenta ✦", "acc.syncErr": "No se pudo guardar en la cuenta; se reintentará.", "settings.mdesign": "Diseño móvil", "settings.mdesignSub": "Portadas verticales y descripciones breves", "viewer.close": "Cerrar", "viewer.hint": "Rueda del ratón o dos dedos para ampliar", "viewer.statsHint": "Toca la imagen para ver las estadísticas", "news.title": "Noticias", "news.all": "Todas las noticias", "news.n0": "La primera historia, Amanecer escarlata, ya está disponible", "news.n1": "Nuevas historias: Sombra de esperanza y Oscuridad del corazón", "news.n2": "¡Feliz Año Nuevo!", "stat.dark": "Oscuridad", "stat.life": "Vida", "stat.clear": "Despejado", "stat.fog": "Brumoso", "viewer.open": "Abrir portada", "shram.title": "Cicatriz Fiel", "shram.desc": "Cuando lo pierdes todo en un instante y te imponen una vida ajena, quedan dos opciones: luchar o adaptarte. Pero yo encontraré una tercera.", "nv.title": "Magia de verdad", "nv.desc": "Una colección de historias cortas sobre la mayor magia de la vida: la familia, los amigos, el amor y los sueños. ¡Todo lo bello es sencillo!", "ep.name": "Episodio {n}", "viewer.epsHint": "Toca otra vez para ver los episodios", "dar.title": "El don de la vida", "dar.desc": "Una vez, de niña, cometí una tontería, y ahora tendré que responder por ella.", "acc.edit": "Cambiar usuario o contraseña", "prob.title": "El despertar", "prob.desc": "Envidiaba a mi hermana y a los demás superhéroes por sus poderes. Pero un día me convertí en una de ellos, y la envidia desapareció.", "s14.title": "La última flor", "s14.desc": "Por casualidad descubrí un plan secreto para asesinar al rey justo antes del anuncio de una boda no deseada. Con una condición, partí a salvar el reino tras la pista de los conspiradores. Pero resultó que también descubriría secretos sobre mí misma.", "s17.title": "Grilletes de oro", "s17.desc": "La antigua Grecia está gobernada por la fuerza, el poder, el oro y el desenfreno... Pero a cada uno le llegará lo que merece, con creces y con justicia."}, "de": {"site.title": "Geschichten paralleler Welten", "site.subtitle": "wo jede Geschichte Wirklichkeit wird", "nav.stories": "Geschichten", "nav.profile": "Profil", "nav.scenes": "Szenen", "nav.features": "Funktionen", "nav.favorites": "Favoriten", "card.play": "Spielen", "card.soon": "Bald", "card.soonBadge": "Demnächst", "aliy.title": "Scharlachrote Morgenröte", "aliy.sub": "Neunundvierzig Tage", "aliy.desc": "Mein ganzes Leben habe ich in einem goldenen Käfig verbracht. Nun, Zeit, ihn zu sprengen! Doch vor mir liegen so viele Geheimnisse und Entdeckungen. Erste Regel: überleben.", "ten.title": "Schatten der Hoffnung", "ten.desc": "Ich habe im Leben immer das Licht gefunden. Doch in den dunkelsten Tagen konnte ich es nicht.<br>Erinnerungen und Hoffnung sind alles, was mir bleibt. Vorerst…", "odin.title": "Ein Atemzug", "odin.desc": "Der Krieg kam unter fremden Bannern in mein Zuhause. Zwischen Leben und Tod liegt nur ein Atemzug – und ich entscheide, wer ich werde.", "za.title": "Jenseits der Grenze", "za.desc": "Auf der einen Seite Sonne und Zuhause, auf der anderen ein dunkler Wald, in dessen Schloss ein Ungeheuer wartet. Ein Schritt über die Grenze – und es gibt kein Zurück.", "gorod.title": "Die Stadt des Vergessens und der Vergeltung", "gorod.desc": "Wenn das Leben nur aus Problemen besteht, nimmt man sie als gegeben hin. Doch manchmal erfährt man etwas, das das ganze Leben auf den Kopf stellt. Dabei – was könnte schon passieren…", "dikiy.title": "Wilde Küste", "dikiy.desc": "Ein Schiff, eine unbekannte Küste und ein Vulkan am Horizont. Hier gelten fremde Gesetze, und überleben kann nur, wer die Seinen findet.", "fav.add": "Zu Favoriten hinzufügen", "fav.remove": "Aus Favoriten entfernen", "favorites.empty": "Hier erscheinen deine Lieblingsgeschichten.<br>Tippe bei einer Geschichte auf ♡, um sie hinzuzufügen.", "scenes.empty": "Hier werden die Szenen gesammelt, die du gesehen hast.", "features.empty": "Zusätzliche Funktionen des Projekts.", "profile.changePhoto": "Foto ändern", "profile.defaultName": "Reisende", "profile.defaultStatus": "Erzähl etwas über dich", "profile.name": "Name", "profile.namePh": "Wie heißt du?", "profile.status": "Status", "profile.statusPh": "Zum Beispiel: auf der Suche nach meiner Geschichte", "profile.save": "Speichern", "profile.adjust": "Fotoausschnitt anpassen", "profile.remove": "Foto entfernen", "profile.saved": "Profil gespeichert ✦", "profile.saveError": "Speichern fehlgeschlagen: Das Foto ist zu groß oder der Browser blockiert den Speicher.", "crop.title": "Fotoausschnitt", "crop.zoom": "Zoom", "crop.hint": "Ziehe das Foto, um den Ausschnitt zu wählen. Zoome mit dem Regler oder dem Mausrad.", "crop.ok": "Fertig", "crop.cancel": "Abbrechen", "settings.title": "Einstellungen", "settings.language": "Sprache", "settings.music": "Musik der Website", "settings.musicSub": "Leise Hintergrundmelodie", "settings.volume": "Lautstärke", "intro.tap": "tippe auf den Bildschirm", "intro.enter": "Website betreten", "game.close": "Spiel schließen", "tma.title": "Dunkelheit des Herzens", "tma.desc": "Man zwang mich, meine geliebte Einöde zu verlassen und an den Hof zu kommen. Jetzt bin ich euer größtes Problem. Und meins ist ein heuchlerischer Prinz.", "feniks.title": "Phönix", "feniks.desc": "Bei Tag die begehrteste Tänzerin der Hauptstadt, bei Nacht ein Schatten mit Krallen. Der Kampf für Gerechtigkeit ist hart. Mit jedem Aufgang von Sonne und Mond sterbe ich und werde neu geboren.", "obuzdat.title": "Die Erinnerung zähmen", "obuzdat.desc": "Von einem Moment auf den anderen lässt mich mein Gedächtnis im Stich und teilt mich in Stücke. Um mich nicht zu verlieren, muss ich die Erinnerung zweier Leben zähmen.", "nit.title": "Der Faden zweier Welten", "nit.desc": "Einmal schenkte man mir einen Augenblick Freiheit, und ich verlor ihn in der Zukunft. Doch ich habe auch vieles gewonnen…<br>Er ist die Quelle meiner Probleme, doch er taucht genau im richtigen Moment auf.", "filter.title": "Filter", "filter.status": "Status", "filter.genre": "Genre", "filter.reset": "Zurücksetzen", "filter.found": "Gefundene Geschichten: {n}", "filter.none": "Nichts gefunden. Versuche andere Filter.", "status.ongoing": "Läuft", "status.soon": "Demnächst", "status.done": "Abgeschlossen", "genre.romance": "Romantik", "genre.drama": "Drama", "genre.adventure": "Abenteuer", "genre.action": "Action", "genre.academy": "Akademie", "genre.mystery": "Geheimnisse", "genre.family": "Familie", "genre.magic": "Magie", "genre.friends": "Freunde", "genre.disguise": "Verkleidung", "genre.past": "Vergangenheit", "genre.asia": "Asien", "genre.heavy": "Schwere Themen", "genre.cruelty": "Gewalt", "genre.humor": "Humor", "genre.monster": "Monster", "genre.lightdark": "Licht und Dunkelheit", "genre.struggle": "Kampf", "genre.future": "Zukunft", "genre.superheroes": "Superhelden", "genre.adult": "Für Erwachsene", "settings.brightness": "Helligkeit", "settings.brightnessSub": "Helligkeit des Hintergrunds", "settings.perRow": "Geschichten pro Reihe", "settings.pc": "Am Computer", "settings.phone": "Am Handy", "acc.title": "Konto", "acc.sub": "Melde dich an, damit Profil, Favoriten, Werte und Spielstände auf all deinen Geräten verfügbar sind.", "acc.subIn": "Alles wird im Konto gespeichert und erscheint auf deinen anderen Geräten.", "acc.login": "Login", "acc.password": "Passwort", "acc.signin": "Anmelden", "acc.signup": "Konto erstellen", "acc.as": "Angemeldet als", "acc.newLogin": "Neuer Login", "acc.newPass": "Neues Passwort", "acc.saveChanges": "Speichern", "acc.signout": "Abmelden", "acc.offline": "Anmeldung gerade nicht möglich – keine Verbindung zum Server.", "acc.fill": "Login und Passwort eingeben.", "acc.wait": "Bitte warten…", "acc.wrong": "Falscher Login oder falsches Passwort.", "acc.signedIn": "Angemeldet ✦", "acc.badLogin": "Login: 3–24 Zeichen – Buchstaben, Ziffern, Punkt, Bindestrich oder _.", "acc.shortPass": "Passwort: mindestens 6 Zeichen.", "acc.taken": "Dieser Login ist bereits vergeben.", "acc.err": "Das hat nicht geklappt. Bitte erneut versuchen.", "acc.created": "Konto erstellt ✦", "acc.changed": "Änderungen gespeichert ✦", "acc.signedOut": "Du bist abgemeldet.", "acc.syncing": "Wird im Konto gespeichert…", "acc.synced": "Alles ist im Konto gespeichert ✦", "acc.syncErr": "Speichern im Konto fehlgeschlagen – neuer Versuch später.", "settings.mdesign": "Mobiles Design", "settings.mdesignSub": "Hochformat-Cover und kurze Beschreibungen", "viewer.close": "Schließen", "viewer.hint": "Mausrad oder zwei Finger zum Zoomen", "viewer.statsHint": "Bild antippen – Werte der Geschichte", "news.title": "Neuigkeiten", "news.all": "Alle Neuigkeiten", "news.n0": "Die erste Geschichte „Scharlachrote Morgenröte“ ist jetzt verfügbar", "news.n1": "Neue Geschichten: Schatten der Hoffnung und Dunkelheit des Herzens", "news.n2": "Frohes neues Jahr!", "stat.dark": "Dunkelheit", "stat.life": "Leben", "stat.clear": "Klar", "stat.fog": "Neblig", "viewer.open": "Titelbild öffnen", "shram.title": "Treue Narbe", "shram.desc": "Wenn man in einem Augenblick alles verliert und einem ein fremdes Leben aufgezwungen wird, bleiben zwei Möglichkeiten: kämpfen oder sich anpassen. Doch ich werde eine dritte finden.", "nv.title": "Echte Magie", "nv.desc": "Eine Sammlung kurzer Geschichten über den größten Zauber im Leben – Familie, Freunde, Liebe und Träume. Alles Schöne ist einfach!", "ep.name": "Folge {n}", "viewer.epsHint": "Nochmal tippen – Folgen der Geschichte", "dar.title": "Das Geschenk des Lebens", "dar.desc": "Als Kind habe ich einmal eine Dummheit begangen – und jetzt muss ich dafür geradestehen.", "acc.edit": "Login oder Passwort ändern", "prob.title": "Erwachen", "prob.desc": "Ich beneidete meine Schwester und die anderen Superhelden um ihre Kräfte. Doch eines Tages wurde ich eine von ihnen – und der Neid verschwand.", "s14.title": "Die letzte Blume", "s14.desc": "Zufällig erfuhr ich von einem geheimen Mordplan gegen den König – kurz bevor eine ungewollte Hochzeit verkündet wurde. Unter einer Bedingung machte ich mich auf, das Königreich zu retten, den Verschwörern auf der Spur. Doch dabei entdeckte ich auch Geheimnisse über mich selbst.", "s17.title": "Goldene Fesseln", "s17.desc": "Im antiken Griechenland herrschen Stärke, Macht, Gold und Ausschweifung... Doch jeder bekommt alles zurück – vollständig und gerecht."}, "ko": {"site.title": "평행 세계 이야기", "site.subtitle": "모든 이야기가 현실이 되는 곳", "nav.stories": "이야기", "nav.profile": "프로필", "nav.scenes": "컷신", "nav.features": "기능", "nav.favorites": "즐겨찾기", "card.play": "플레이", "card.soon": "곧 공개", "card.soonBadge": "곧 공개 예정", "aliy.title": "붉은 새벽", "aliy.sub": "49일", "aliy.desc": "평생을 황금 새장 속에서 살아왔다. 이제 그 새장을 부술 때다! 하지만 앞에는 수많은 비밀과 발견이 기다리고 있다. 첫 번째 규칙 — 살아남을 것.", "ten.title": "희망의 그림자", "ten.desc": "나는 언제나 삶에서 빛을 찾아냈다. 하지만 가장 어두운 날들엔 그럴 수 없었다.<br>추억과 희망 — 그것이 내가 가진 전부다. 아직은…", "odin.title": "한 번의 숨", "odin.desc": "전쟁이 낯선 깃발을 앞세워 나의 집에 찾아왔다. 삶과 죽음 사이엔 단 한 번의 숨뿐 — 내가 누가 될지는 내가 정한다.", "za.title": "경계 너머", "za.desc": "한쪽엔 햇살과 고향이, 다른 쪽엔 괴물이 성에서 기다리는 어두운 숲이 있다. 경계를 한 걸음 넘으면, 돌아갈 길은 없다.", "gorod.title": "망각의 도시와 응징", "gorod.desc": "삶이 온통 문제뿐이라면, 그저 당연하게 받아들이게 된다. 하지만 때로는 인생 전체를 뒤집어 놓는 무언가를 알게 된다. 그래 봤자 무슨 일이 일어나겠어…", "dikiy.title": "와일드 코스트", "dikiy.desc": "배 한 척, 낯선 해안, 그리고 수평선 위의 화산. 이곳은 낯선 법이 지배하고, 내 편을 찾아야만 살아남을 수 있다.", "fav.add": "즐겨찾기에 추가", "fav.remove": "즐겨찾기에서 삭제", "favorites.empty": "좋아하는 이야기가 여기에 표시됩니다.<br>이야기 카드의 ♡를 눌러 추가하세요.", "scenes.empty": "시청한 컷신이 여기에 모입니다.", "features.empty": "프로젝트의 추가 기능.", "profile.changePhoto": "사진 변경", "profile.defaultName": "여행자", "profile.defaultStatus": "자기소개를 해 주세요", "profile.name": "이름", "profile.namePh": "이름이 무엇인가요?", "profile.status": "상태 메시지", "profile.statusPh": "예: 나만의 이야기를 찾는 중", "profile.save": "저장", "profile.adjust": "사진 영역 조정", "profile.remove": "사진 삭제", "profile.saved": "프로필이 저장되었습니다 ✦", "profile.saveError": "저장할 수 없습니다: 사진이 너무 크거나 브라우저가 저장을 차단했습니다.", "crop.title": "사진 영역", "crop.zoom": "확대", "crop.hint": "사진을 드래그해 영역을 선택하세요. 슬라이더나 마우스 휠로 확대할 수 있습니다.", "crop.ok": "완료", "crop.cancel": "취소", "settings.title": "설정", "settings.language": "언어", "settings.music": "사이트 음악", "settings.musicSub": "잔잔한 배경 음악", "settings.volume": "볼륨", "intro.tap": "화면을 터치하세요", "intro.enter": "입장하기", "game.close": "게임 닫기", "tma.title": "마음의 어둠", "tma.desc": "사랑하는 시골을 떠나 억지로 궁에 오게 되었다. 이제 나는 당신들의 가장 큰 골칫거리다. 그리고 내 골칫거리는 위선적인 왕자다.", "feniks.title": "피닉스", "feniks.desc": "낮에는 수도에서 가장 사랑받는 무희, 밤에는 발톱을 가진 그림자. 정의를 위한 싸움은 쉽지 않다. 해와 달이 뜰 때마다 나는 죽고 다시 태어난다.", "obuzdat.title": "기억을 길들이다", "obuzdat.desc": "어느 순간, 내 기억이 나를 배신하고 나를 조각조각 나눈다. 나 자신을 잃지 않으려면 두 삶의 기억을 길들여야 한다.", "nit.title": "두 세계의 실", "nit.desc": "한때 내게 자유의 순간이 주어졌고, 나는 그것을 미래에서 잃어버렸다. 하지만 얻은 것도 많았다…<br>그는 내 모든 문제의 근원이지만, 꼭 필요한 순간에 나타난다.", "filter.title": "필터", "filter.status": "상태", "filter.genre": "장르", "filter.reset": "초기화", "filter.found": "찾은 이야기: {n}", "filter.none": "결과가 없습니다. 다른 필터를 선택해 보세요.", "status.ongoing": "연재 중", "status.soon": "공개 예정", "status.done": "완결", "genre.romance": "로맨스", "genre.drama": "드라마", "genre.adventure": "모험", "genre.action": "액션", "genre.academy": "아카데미", "genre.mystery": "미스터리", "genre.family": "가족", "genre.magic": "마법", "genre.friends": "우정", "genre.disguise": "변장", "genre.past": "과거", "genre.asia": "아시아", "genre.heavy": "무거운 주제", "genre.cruelty": "폭력", "genre.humor": "유머", "genre.monster": "괴물", "genre.lightdark": "빛과 어둠", "genre.struggle": "투쟁", "genre.future": "미래", "genre.superheroes": "슈퍼히어로", "genre.adult": "성인용", "settings.brightness": "밝기", "settings.brightnessSub": "사이트 배경 밝기", "settings.perRow": "한 줄에 표시할 이야기", "settings.pc": "컴퓨터", "settings.phone": "휴대폰", "acc.title": "계정", "acc.sub": "로그인하면 프로필, 즐겨찾기, 능력치, 게임 저장이 모든 기기에서 유지됩니다.", "acc.subIn": "모든 것이 계정에 저장되어 다른 기기에서도 보입니다.", "acc.login": "아이디", "acc.password": "비밀번호", "acc.signin": "로그인", "acc.signup": "계정 만들기", "acc.as": "로그인 계정:", "acc.newLogin": "새 아이디", "acc.newPass": "새 비밀번호", "acc.saveChanges": "저장", "acc.signout": "로그아웃", "acc.offline": "지금은 로그인할 수 없습니다 — 서버에 연결되지 않습니다.", "acc.fill": "아이디와 비밀번호를 입력하세요.", "acc.wait": "잠시만요…", "acc.wrong": "아이디 또는 비밀번호가 틀렸습니다.", "acc.signedIn": "로그인했습니다 ✦", "acc.badLogin": "아이디: 3~24자 — 글자, 숫자, 점, 하이픈 또는 _.", "acc.shortPass": "비밀번호는 6자 이상이어야 합니다.", "acc.taken": "이미 사용 중인 아이디입니다.", "acc.err": "문제가 생겼습니다. 다시 시도해 주세요.", "acc.created": "계정이 만들어졌습니다 ✦", "acc.changed": "변경 사항이 저장되었습니다 ✦", "acc.signedOut": "로그아웃했습니다.", "acc.syncing": "계정에 저장 중…", "acc.synced": "모두 계정에 저장되었습니다 ✦", "acc.syncErr": "계정에 저장하지 못했습니다 — 나중에 다시 시도합니다.", "settings.mdesign": "모바일 디자인", "settings.mdesignSub": "세로 표지와 짧은 소개", "viewer.close": "닫기", "viewer.hint": "마우스 휠 또는 두 손가락으로 확대", "viewer.statsHint": "그림을 누르면 이야기 능력치", "news.title": "소식", "news.all": "모든 소식", "news.n0": "첫 번째 이야기 「붉은 새벽」을 지금 읽을 수 있습니다", "news.n1": "새 이야기: 희망의 그림자와 마음의 어둠", "news.n2": "새해 복 많이 받으세요!", "stat.dark": "어둠", "stat.life": "생명", "stat.clear": "맑음", "stat.fog": "안개", "viewer.open": "표지 크게 보기", "shram.title": "충직한 흉터", "shram.desc": "한순간에 모든 것을 잃고 남의 삶을 강요당할 때, 남은 선택지는 두 가지뿐이다. 싸우거나, 적응하거나. 하지만 나는 세 번째 길을 찾을 것이다.", "nv.title": "진짜 마법", "nv.desc": "삶에서 가장 큰 마법인 가족, 친구, 사랑, 꿈에 관한 짧은 이야기 모음. 아름다운 것은 모두 단순하다!", "ep.name": "{n}화", "viewer.epsHint": "한 번 더 누르면 에피소드 목록", "dar.title": "생명의 선물", "dar.desc": "어린 시절 나는 어리석은 짓을 저질렀고, 이제 그 대가를 치러야 한다.", "acc.edit": "아이디 또는 비밀번호 변경", "prob.title": "각성", "prob.desc": "나는 내 자매와 다른 슈퍼히어로들의 능력을 질투했다. 그런데 어느 날 나도 그들 중 하나가 되었고, 더 이상 질투는 남지 않았다.", "s14.title": "마지막 꽃", "s14.desc": "원치 않는 결혼 발표 직전, 나는 우연히 왕을 암살하려는 비밀 음모를 알게 되었다. 한 가지 조건을 걸고, 음모자들의 흔적을 따라 왕국을 구하러 떠났다. 그런데 알고 보니 나 자신에 관한 비밀까지 알게 되었다.", "s17.title": "황금 족쇄", "s17.desc": "고대 그리스는 힘과 권력, 황금과 방탕이 지배한다... 하지만 모두에게 모든 것이 정당하게, 남김없이 돌아갈 것이다."}};
+var LANGS=['ru','en','es','de','ko'];
+var LANG=(function(){
+  var s=null; try{s=localStorage.getItem('ipm_lang')}catch(e){}
+  if(LANGS.indexOf(s)>=0) return s;
+  var b=(navigator.language||'ru').slice(0,2).toLowerCase();
+  return LANGS.indexOf(b)>=0?b:'ru';
+})();
+function t(key){return (I18N[LANG]&&I18N[LANG][key])||I18N.ru[key]||key}
+function applyLang(lang){
+  if(lang){LANG=lang;try{localStorage.setItem('ipm_lang',lang)}catch(e){}}
+  document.documentElement.lang=LANG;
+  document.title=t('site.title');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){el.innerHTML=t(el.dataset.i18nHtml)});
+  document.querySelectorAll('[data-i18n-attr]').forEach(function(el){
+    el.dataset.i18nAttr.split(';').forEach(function(pair){var p=pair.split(':');el.setAttribute(p[0],t(p[1]))});
+  });
+  applyCovers();
+  var sel=document.getElementById('langSelect'); if(sel) sel.value=LANG;
+  document.dispatchEvent(new Event('langchange'));
+}
+/* ================= ЗАСТАВКИ =================
+   Компьютер: covers/<язык>/файл → covers/файл
+   Телефон:   covers/mobile/<язык>/файл → covers/mobile/файл → covers/<язык>/файл → covers/файл
+   Берётся первая существующая картинка. Телефонная заставка может быть любой формы
+   (например, вертикальной) — карточка подстроится под её пропорции. */
+var coverCache={};
+function isPhone(){return window.matchMedia('(max-width:600px)').matches}
+function mobileDesignOn(){return document.documentElement.classList.contains('mdesign')}
+function coverCandidates(f){
+  var l=[]; 
+  // вертикальные заставки — только в «Мобильном дизайне» (на них название по-русски,
+  // поэтому для других языков сначала идёт своя обычная обложка)
+  if(isPhone()&&mobileDesignOn()){ if(LANG!=='ru'){ l.push('covers/mobile/'+LANG+'/'+f); l.push('covers/'+LANG+'/'+f); } l.push('covers/mobile/'+f); }
+  if(LANG!=='ru') l.push('covers/'+LANG+'/'+f);
+  l.push('covers/'+f);
+  return l;
+}
+function resolveCover(f,cb){
+  var list=coverCandidates(f), key=list.join('|');
+  if(coverCache[key]) return cb(coverCache[key]);
+  (function next(i){
+    if(i>=list.length) return cb({url:'covers/'+f,w:16,h:9,mobile:false});
+    var im=new Image();
+    im.onload=function(){var r={url:list[i],w:im.naturalWidth,h:im.naturalHeight,mobile:list[i].indexOf('covers/mobile/')===0};coverCache[key]=r;cb(r)};
+    im.onerror=function(){next(i+1)};
+    im.src=list[i];
+  })(0);
+}
+function applyCovers(){
+  var guess=isPhone()&&mobileDesignOn()&&LANG==='ru';
+  document.querySelectorAll('.cover[data-cover]').forEach(function(el){
+    // на телефоне сразу показываем вертикальную заставку, не дожидаясь проверки файлов
+    if(guess&&!el.dataset.ok){
+      el.style.backgroundImage="url('covers/mobile/"+el.dataset.cover+"')"; el.style.aspectRatio='';
+      var cd=el.closest('.card'); if(cd) cd.classList.add('mposter');
+    }
+    el.dataset.ok='1';
+    resolveCover(el.dataset.cover,function(r){
+      el.style.backgroundImage="url('"+r.url+"')";
+      el.style.aspectRatio=r.mobile?(r.w+'/'+r.h):'';
+      var card=el.closest('.card'); if(card) card.classList.toggle('mposter',!!r.mobile);
+    });
+  });
+}
+(function(){var wasPhone=isPhone();window.addEventListener('resize',function(){var p=isPhone();if(p!==wasPhone){wasPhone=p;applyCovers()}})})();
+document.addEventListener('langchange',function(){setTimeout(applyCovers,0)});
+
+function showView(id){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));
+  document.getElementById('gearBtn').classList.toggle('active',id==='settings');
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.getElementById('gearBtn').onclick=()=>showView('settings');
+
+/* ================= ИЗБРАННОЕ =================
+   Хранится в браузере (localStorage). */
+(function(){
+  var KEY='ipm_favorites', favs=[];
+  try{favs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}}
+  function render(){
+    document.querySelectorAll('.card[data-id]').forEach(function(c){
+      var on=favs.indexOf(c.dataset.id)>=0, h=c.querySelector('.heart');
+      h.classList.toggle('on',on);
+      h.title=h.ariaLabel=on?t('fav.remove'):t('fav.add');
+    });
+    var box=document.getElementById('favCards'); box.innerHTML='';
+    document.querySelectorAll('#stories .card[data-id]').forEach(function(c){
+      if(favs.indexOf(c.dataset.id)>=0){var k=c.cloneNode(true);k.classList.remove('hidden-by-filter');box.appendChild(k);}
+    });
+    document.getElementById('favEmpty').style.display=box.children.length?'none':'';
+  }
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('.heart'); if(!h) return;
+    var id=h.closest('.card').dataset.id, i=favs.indexOf(id);
+    if(i>=0) favs.splice(i,1); else favs.push(id);
+    store(); render();
+    document.querySelectorAll('.card[data-id="'+id+'"] .heart').forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});
+  });
+  document.addEventListener('langchange',render);
+  render();
+})();
+// Игра загружается только при открытии окна и полностью выгружается при закрытии
+function openGame(src){
+  if(window.siteMusic)siteMusic.duck(true);
+  var m=document.getElementById('modal'), f=document.getElementById('gameframe');
+  f.src=src||'games/aliy-rassvet/index.html';
+  m.classList.add('open');
+  // настоящий полноэкранный режим (без панелей браузера), где он поддерживается
+  var rf=m.requestFullscreen||m.webkitRequestFullscreen;
+  if(rf){try{var r=rf.call(m);if(r&&r.catch)r.catch(function(){})}catch(e){}}
+}
+function closeGame(){
+  if(window.siteMusic)siteMusic.duck(false);
+  var fe=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fe){var ex=document.exitFullscreen||document.webkitExitFullscreen;try{var r=ex.call(document);if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('gameframe').removeAttribute('src');
+}
+
+/* ================= ПРОФИЛЬ =================
+   Хранится в браузере игрока (localStorage) — на этом устройстве и в этом браузере.
+   photo     — готовая круглая аватарка 320×320
+   photoOrig — уменьшенный оригинал, чтобы можно было заново выбрать область
+   crop      — выбранная область {zoom, x, y} */
+(function(){
+  var KEY='ipm_profile';
+  var profile={name:'',status:'',photo:'',photoOrig:'',crop:null};
+  try{Object.assign(profile,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+
+  var $=function(id){return document.getElementById(id)};
+  function render(){
+    $('pName').textContent=profile.name||t('profile.defaultName');
+    $('pStatus').textContent=profile.status||t('profile.defaultStatus');
+    $('avatar').style.backgroundImage=profile.photo?'url('+profile.photo+')':'';
+    $('avatarLetter').textContent=profile.photo?'':(profile.name?profile.name.trim()[0].toUpperCase():'✦');
+    $('nameInput').value=profile.name; $('statusInput').value=profile.status;
+    $('removePhoto').style.display=profile.photo?'':'none';
+    $('adjustPhoto').style.display=profile.photoOrig?'':'none';
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(profile));}
+    catch(e){alert(t('profile.saveError'));return false}
+    var m=$('savedMsg'); m.classList.add('show'); setTimeout(function(){m.classList.remove('show')},1800);
+    return true;
+  }
+  $('pForm').onsubmit=function(e){
+    e.preventDefault();
+    profile.name=$('nameInput').value.trim();
+    profile.status=$('statusInput').value.trim();
+    save(); render();
+  };
+
+  /* ---------- Выбор области ---------- */
+  var S=600, cv=$('cropCanvas'), ctx=cv.getContext('2d');
+  var img=null, imgSrc='', zoom=1, cx=S/2, cy=S/2, base=1;
+  function scale(){return base*zoom}
+  function clamp(){
+    var hw=img.width*scale()/2, hh=img.height*scale()/2;
+    cx=Math.min(hw,Math.max(S-hw,cx)); cy=Math.min(hh,Math.max(S-hh,cy));
+  }
+  function draw(c,size){
+    var k=size/S, sc=scale()*k;
+    c.clearRect(0,0,size,size);
+    c.drawImage(img,cx*k-img.width*sc/2,cy*k-img.height*sc/2,img.width*sc,img.height*sc);
+  }
+  function redraw(){clamp();draw(ctx,S)}
+  function openCrop(src,crop){
+    img=new Image();
+    img.onload=function(){
+      imgSrc=src; base=Math.max(S/img.width,S/img.height);
+      zoom=crop?crop.zoom:1; cx=crop?crop.x*S:S/2; cy=crop?crop.y*S:S/2;
+      $('cropZoom').value=zoom; redraw(); $('cropModal').classList.add('open');
+    };
+    img.src=src;
+  }
+  function setZoom(z,px,py){
+    z=Math.min(4,Math.max(1,z));
+    if(px===undefined){px=S/2;py=S/2}
+    // приближаем к точке под курсором
+    cx=px-(px-cx)*z/zoom; cy=py-(py-cy)*z/zoom; zoom=z;
+    $('cropZoom').value=z; redraw();
+  }
+  $('cropZoom').oninput=function(){setZoom(parseFloat(this.value))};
+  $('cropArea').addEventListener('wheel',function(e){
+    e.preventDefault(); var r=cv.getBoundingClientRect(), k=S/r.width;
+    setZoom(zoom*(e.deltaY<0?1.08:1/1.08),(e.clientX-r.left)*k,(e.clientY-r.top)*k);
+  },{passive:false});
+  // перетаскивание (мышь и палец), щипок двумя пальцами — приближение
+  var pts={}, lastDist=0;
+  $('cropArea').addEventListener('pointerdown',function(e){this.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY}});
+  $('cropArea').addEventListener('pointermove',function(e){
+    if(!pts[e.pointerId]) return;
+    var r=cv.getBoundingClientRect(), k=S/r.width, ids=Object.keys(pts);
+    if(ids.length===1){
+      cx+=(e.clientX-pts[e.pointerId].x)*k; cy+=(e.clientY-pts[e.pointerId].y)*k; redraw();
+    }else if(ids.length===2){
+      pts[e.pointerId]={x:e.clientX,y:e.clientY};
+      var a=pts[ids[0]], b=pts[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(lastDist) setZoom(zoom*d/lastDist,((a.x+b.x)/2-r.left)*k,((a.y+b.y)/2-r.top)*k);
+      lastDist=d; return;
+    }
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  });
+  ['pointerup','pointercancel'].forEach(function(t){$('cropArea').addEventListener(t,function(e){delete pts[e.pointerId];lastDist=0})});
+
+  $('cropOk').onclick=function(){
+    var out=document.createElement('canvas'); out.width=out.height=480;
+    draw(out.getContext('2d'),480);
+    profile.photo=out.toDataURL('image/jpeg',0.88);
+    profile.photoOrig=imgSrc;
+    profile.crop={zoom:zoom,x:cx/S,y:cy/S};
+    $('cropModal').classList.remove('open');
+    save(); render();
+  };
+  $('cropCancel').onclick=function(){$('cropModal').classList.remove('open')};
+
+  /* ---------- Загрузка фото ---------- */
+  $('avatar').onclick=function(){$('photoInput').click()};
+  $('adjustPhoto').onclick=function(){if(profile.photoOrig) openCrop(profile.photoOrig,profile.crop)};
+  $('photoInput').onchange=function(){
+    var file=this.files[0]; if(!file) return;
+    var im=new Image(), url=URL.createObjectURL(file);
+    im.onload=function(){
+      // уменьшаем оригинал до 1024px по длинной стороне, чтобы он помещался в хранилище
+      var k=Math.min(1,1024/Math.max(im.width,im.height)), c=document.createElement('canvas');
+      c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      openCrop(c.toDataURL('image/jpeg',0.85),null);
+    };
+    im.src=url; this.value='';
+  };
+  $('removePhoto').onclick=function(){profile.photo='';profile.photoOrig='';profile.crop=null;save();render()};
+  document.addEventListener('langchange',render);
+  render();
+})();
+
+/* ================= МУЗЫКА САЙТА =================
+   Плавно появляется из тишины при открытии сайта. Браузеры не дают включать звук
+   до первого действия человека, поэтому если автозапуск запрещён —
+   музыка начнётся с первого клика / касания / нажатия клавиши.
+   Настройки (вкл/выкл, громкость) сохраняются в браузере. */
+window.siteMusic=(function(){
+  var KEY='ipm_music', a=document.getElementById('siteMusic');
+  var cfg={on:true,vol:30};
+  try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  var level=0, target=0, ducked=false, started=false, raf=0;
+
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+  function want(){return cfg.on&&!ducked?cfg.vol/100:0}
+  // плавное изменение громкости до v ровно за fadeSec секунд
+  function fadeTo(v,fadeSec){
+    target=v; cancelAnimationFrame(raf);
+    var last=performance.now(), span=Math.max(Math.abs(target-level),.01);
+    (function step(now){
+      var d=(now-last)/1000/fadeSec*span; last=now;
+      level=level<target?Math.min(target,level+d):Math.max(target,level-d);
+      a.volume=Math.max(0,Math.min(1,level));
+      if(level===0&&target===0){a.pause();return}
+      if(level!==target) raf=requestAnimationFrame(step);
+    })(last);
+  }
+  function start(fadeSec){
+    if(!want()) return;
+    a.volume=level;
+    var p=a.play();
+    if(p&&p.catch) p.then(function(){started=true;fadeTo(want(),fadeSec)}).catch(function(){});
+    else{started=true;fadeTo(want(),fadeSec)}
+  }
+
+  // ---------- Настройки ----------
+  var on=document.getElementById('musicOn'), vol=document.getElementById('musicVol'), out=document.getElementById('volOut'), row=document.getElementById('volRow');
+  function ui(){on.checked=cfg.on; vol.value=cfg.vol; out.textContent=cfg.vol+'%'; row.classList.toggle('off',!cfg.on)}
+  on.onchange=function(){cfg.on=on.checked;store();ui(); if(cfg.on){if(a.paused)start(1.5);else fadeTo(want(),1.5)}else fadeTo(0,1)};
+  vol.oninput=function(){cfg.vol=+vol.value;out.textContent=cfg.vol+'%';store(); if(!a.paused){target=level=want();a.volume=level}};
+  ui();
+
+  // пока открыта игра — музыка сайта затихает
+  function duck(d){ducked=d; if(d) fadeTo(0,1); else if(cfg.on) start(2)}
+
+  // при закрытии вкладки/сворачивании — тоже затихаем
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){if(!a.paused)fadeTo(0,.5)} else if(started&&!ducked&&cfg.on) start(1.5);
+  });
+
+  // Заставка: клик / касание / любая клавиша — сайт появляется, музыка плавно включается
+  var intro=document.getElementById('intro'), entered=false;
+  function enter(){
+    if(entered) return; entered=true;
+    start(4);
+    document.body.classList.remove('splash');
+    intro.classList.add('hide');
+    setTimeout(function(){intro.style.display='none'},1300);
+  }
+  intro.addEventListener('click',enter);
+  document.addEventListener('keydown',function(){if(!entered)enter()});
+  return {duck:duck};
+})();
+
+/* ================= ЗВЁЗДЫ =================
+   Много мерцающих звёзд, яркие звёзды со вспышками-лучиками,
+   медленный дрейф и падающие звёзды. */
+(function(){
+  var cv=document.getElementById('starfield'), ctx=cv.getContext('2d');
+  var stars=[], meteors=[], w, h, dpr;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS=['255,255,255','255,255,255','240,200,235','210,215,255','255,230,200'];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    w=cv.clientWidth; h=cv.clientHeight;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(w*h/4000); stars=[];
+    for(var i=0;i<n;i++){
+      var big=Math.random()<.08;
+      stars.push({x:Math.random()*w,y:Math.random()*h,
+        r:big?Math.random()*1+1.3:Math.random()*1.1+.3,
+        a:Math.random()*Math.PI*2,
+        sp:Math.random()*3.5+.8,          // скорость мерцания
+        v:Math.random()*.05+.008,         // дрейф
+        c:COLORS[Math.floor(Math.random()*COLORS.length)],
+        big:big, flare:0, next:Math.random()*600});
+    }
+  }
+  function meteor(){
+    meteors.push({x:Math.random()*w*.8+w*.1,y:Math.random()*h*.35,vx:-(5+Math.random()*4),vy:2.5+Math.random()*2,life:1});
+  }
+  function glint(x,y,len,o,c){
+    var g=ctx.createLinearGradient(x-len,y,x+len,y);
+    g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.5,'rgba('+c+','+o+')');g.addColorStop(1,'rgba('+c+',0)');
+    ctx.fillStyle=g; ctx.fillRect(x-len,y-.6,len*2,1.2);
+    g=ctx.createLinearGradient(x,y-len,x,y+len);
+    g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.5,'rgba('+c+','+o+')');g.addColorStop(1,'rgba('+c+',0)');
+    ctx.fillStyle=g; ctx.fillRect(x-.6,y-len,1.2,len*2);
+  }
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min((now-last)/16.7,3); last=now;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];
+      s.a+=.025*s.sp*dt; s.y-=s.v*dt; if(s.y<-2){s.y=h+2;s.x=Math.random()*w}
+      // глубокое мерцание: от почти невидимой до яркой
+      var tw=Math.sin(s.a)*.5+.5, o=.08+.92*tw*tw;
+      // время от времени звезда вспыхивает
+      s.next-=dt;
+      if(s.next<=0){s.flare=1; s.next=(s.big?200:900)+Math.random()*(s.big?500:2500)}
+      if(s.flare>0){s.flare-=.025*dt; if(s.flare<0)s.flare=0}
+      var f=Math.sin(Math.max(0,s.flare)*Math.PI);
+      o=Math.min(1,o+f);
+      var r=s.r*(1+f*.8);
+      if(s.big||f>.05){ctx.shadowBlur=6+f*10;ctx.shadowColor='rgba('+s.c+',.9)'}else ctx.shadowBlur=0;
+      ctx.beginPath(); ctx.arc(s.x,s.y,r,0,6.283);
+      ctx.fillStyle='rgba('+s.c+','+o+')'; ctx.fill();
+      if(f>.05||(s.big&&tw>.85)){ctx.shadowBlur=0; glint(s.x,s.y,(s.big?9:6)+f*12,Math.max(f,s.big?(tw-.85)*4:0)*.9,s.c)}
+    }
+    ctx.shadowBlur=0;
+    if(Math.random()<.005*dt && meteors.length<2) meteor();
+    for(var j=meteors.length-1;j>=0;j--){
+      var m=meteors[j]; m.x+=m.vx*dt; m.y+=m.vy*dt; m.life-=.012*dt;
+      if(m.life<=0){meteors.splice(j,1);continue}
+      var g=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*14,m.y-m.vy*14);
+      g.addColorStop(0,'rgba(255,255,255,'+m.life+')'); g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle=g; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(m.x-m.vx*14,m.y-m.vy*14); ctx.stroke();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize); resize(); requestAnimationFrame(frame);
+})();
+
+/* применяем язык после того, как всё настроено */
+
+/* ================= ЯРКОСТЬ И ИСТОРИЙ В РЯДУ ================= */
+(function(){
+  var KEY='ipm_view', cfg={bright:100,pc:2,phone:2,mdesign:true};
+  try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  var root=document.documentElement, br=document.getElementById('brightRange'), out=document.getElementById('brightOut');
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+  function apply(){
+    root.style.setProperty('--bright',cfg.bright/100);
+    root.classList.toggle('bright',cfg.bright!==100);
+    root.style.setProperty('--cols-pc',cfg.pc);
+    root.style.setProperty('--cols-phone',cfg.phone);
+    root.classList.toggle('ph2',cfg.phone==2);
+    root.classList.toggle('pc3',cfg.pc==3);
+    root.classList.toggle('pc4',cfg.pc==4);
+    var md=!!cfg.mdesign; if(root.classList.contains('mdesign')!==md){root.classList.toggle('mdesign',md); if(typeof applyCovers==='function') applyCovers();}
+    document.getElementById('mdesignOn').checked=md;
+    br.value=cfg.bright; out.textContent=cfg.bright+'%';
+    document.querySelectorAll('#colsPc button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===cfg.pc)});
+    document.querySelectorAll('#colsPhone button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===cfg.phone)});
+  }
+  br.oninput=function(){cfg.bright=+br.value;apply();store()};
+  document.getElementById('mdesignOn').onchange=function(){cfg.mdesign=this.checked;apply();store()};
+  document.querySelectorAll('#colsPc button').forEach(function(b){b.onclick=function(){cfg.pc=+b.dataset.v;apply();store()}});
+  document.querySelectorAll('#colsPhone button').forEach(function(b){b.onclick=function(){cfg.phone=+b.dataset.v;apply();store()}});
+  apply();
+})();
+
+/* ================= ФИЛЬТРЫ =================
+   Внутри одной группы достаточно совпадения хотя бы по одному пункту,
+   между группами («Статус» и «Жанр») — должны подойти обе. */
+(function(){
+  var STATUSES=['ongoing','soon','done'];
+  var GENRES=['romance','drama','adventure','action','academy','mystery','family','magic','friends','disguise','past','asia','heavy','cruelty','humor','monster','lightdark','struggle','future','superheroes','adult'];
+  var sel={status:[],genre:[]};
+  var btn=document.getElementById('filterBtn'), panel=document.getElementById('filterPanel');
+  function chips(box,list,group,prefix){
+    var el=document.getElementById(box); el.innerHTML='';
+    list.forEach(function(v){
+      var c=document.createElement('button'); c.type='button'; c.className='chip'; c.dataset.v=v;
+      c.setAttribute('data-i18n',prefix+v); c.textContent=t(prefix+v);
+      c.onclick=function(){var a=sel[group],i=a.indexOf(v); if(i>=0)a.splice(i,1); else a.push(v); run()};
+      el.appendChild(c);
+    });
+  }
+  chips('statusChips',STATUSES,'status','status.');
+  chips('genreChips',GENRES,'genre','genre.');
+  function run(){
+    var cards=document.querySelectorAll('#storyCards .card'), shown=0;
+    cards.forEach(function(c){
+      var g=(c.dataset.genres||'').split(' ');
+      var okS=!sel.status.length||sel.status.indexOf(c.dataset.status)>=0;
+      var okG=!sel.genre.length||sel.genre.some(function(x){return g.indexOf(x)>=0});
+      var ok=okS&&okG; c.classList.toggle('hidden-by-filter',!ok); if(ok)shown++;
+    });
+    document.querySelectorAll('#statusChips .chip').forEach(function(c){c.classList.toggle('on',sel.status.indexOf(c.dataset.v)>=0)});
+    document.querySelectorAll('#genreChips .chip').forEach(function(c){c.classList.toggle('on',sel.genre.indexOf(c.dataset.v)>=0)});
+    var n=sel.status.length+sel.genre.length, cnt=document.getElementById('filterCount');
+    cnt.textContent=n; cnt.classList.toggle('on',n>0);
+    document.getElementById('filterFound').textContent=t('filter.found').replace('{n}',shown);
+    document.getElementById('filterEmpty').hidden=shown>0;
+  }
+  btn.onclick=function(){var open=panel.hidden; panel.hidden=!open; btn.setAttribute('aria-expanded',open)};
+  document.getElementById('filterReset').onclick=function(){sel.status=[];sel.genre=[];run()};
+  document.addEventListener('langchange',run);
+  run();
+})();
+
+/* ================= ПРОСМОТР ЗАСТАВКИ НА ВЕСЬ ЭКРАН =================
+   Клик по обложке. Приближение: колёсико мыши, два пальца, двойной клик/тап.
+   Перетаскивание — рассмотреть детали. Закрыть: ×, Esc, клик по фону, кнопка «назад». */
+(function(){
+  var v=document.getElementById('viewer'), img=document.getElementById('viewerImg'), hint=document.getElementById('viewerHint');
+  var W,H,bw,bh,s=1,tx=0,ty=0, MAXS=5, pts={}, lastDist=0, moved=false, lastTap=0, hintTimer;
+  /* ---- Статы истории: второй клик по картинке показывает их поверх заставки.
+     Значения пишет сама игра в браузер (localStorage 'ipm_stats'), сайт только читает.
+     Картинки — stats/<id истории>/<стат>.svg */
+  var STATS={'aliy-rassvet':['dark','life','clear','fog']};
+  /* ---- Живые заставки: в полноэкранном просмотре поверх картинки мягко двигаются
+     вода, волосы и магический свет. Для этого рядом с заставкой лежит маска
+     <папка заставки>/anim/<имя>.png (красный — вода, зелёный — волосы, синий — свет/блики)
+     и <имя>_2.png (красный — «портал»: всё плывёт рябью, зелёный — земля: пустынный ветерок)
+     и <имя>_3.png (красный — дым/облака/туман, зелёный — листья и паруса на ветру, синий — водопад).
+     <имя>_2.png: синий — огонь (дрожит и мерцает); <имя>_4.png: красный — солнечные лучи.
+     Масок _2, _3, _4 может не быть — тогда этих эффектов просто нет.
+     Включено для историй из списка ANIM_STORIES. Нет маски или нет WebGL — заставка просто статичная. */
+  var ANIM_STORIES=['dar-zhizni','dikiy-bereg','aliy-rassvet','feniks','gorod-zabvenia-i-vozmezdia','nastoyaschee-volshebstvo','nit-dvuh-mirov','obuzdat-pamyat','odin-vdoh','ten-nadezhdy','tma-serdca','verny-shram','za-granyu'];
+  var ANIM=(function(){
+    var cv=null, gl=null, prog=null, texI=null, texM=null, texM2=null, texM3=null, texM4=null, raf=0, t0=0, ready=false, token=0, uT, uPx;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var VS='attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS=['precision mediump float;uniform sampler2D img,msk,msk2,msk3,msk4;uniform float t;uniform vec2 px;varying vec2 uv;',
+      'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}',
+      'void main(){vec3 m=texture2D(msk,uv).rgb;vec3 m2=texture2D(msk2,uv).rgb;vec3 m3=texture2D(msk3,uv).rgb;float m4=texture2D(msk4,uv).r;vec2 q=uv/px;vec2 d=vec2(0.);',
+      // огонь: языки пламени дрожат и тянутся вверх
+      'vec2 fr=q*vec2(.05,.03)+vec2(0.,t*1.9);d+=m2.b*vec2((ns(fr)-.5)*1.6,-(ns(fr+vec2(3.1,.7)))*1.4)*px*2.;',
+      // дым, облака, туман: клубятся и медленно поднимаются/плывут
+      'vec2 fq=q*.011+vec2(t*.05,t*.09);d+=m3.r*(vec2(ns(fq),ns(fq+vec2(7.3,2.1)))-.5)*px*7.;',
+      // листья, паруса: качаются на ветру
+      'd+=m3.g*vec2(sin(t*1.3+q.x*.012+q.y*.02)*1.3+sin(t*2.1+q.y*.05)*.4,sin(t*1.05+q.x*.02)*.6)*px;',
+      // портал: всё внутри (озеро, лес, девушка) медленно плывёт, как отражение в воде
+      'd+=m2.r*vec2(sin(q.y*.045+t*.9)+.6*sin(q.x*.028+q.y*.02-t*.7),.8*cos(q.x*.035+t*.8)+.4*sin(q.y*.03-t*.6))*px*1.7;',
+      // вода: мягкая рябь, течёт
+      'd+=m.r*vec2(sin(q.y*.13+t*1.5)*.7+sin(q.x*.05-t*1.1)*.4,sin(q.x*.09+t*1.2)*.45)*px*1.3;',
+      // волосы: лёгкое колыхание, сильнее к кончикам (зашито в маске)
+      'd.x+=m.g*(sin(t*1.15+q.y*.035)*1.4+sin(t*.63+q.y*.012)*.9)*px.x;d.y+=m.g*sin(t*.85+q.x*.03)*.5*px.y;',
+      'vec4 c=texture2D(img,uv+d);float l=dot(c.rgb,vec3(.299,.587,.114));',
+      // блики на воде
+      'float n=ns(q*.07+vec2(t*.55,t*.12));c.rgb+=m.r*smoothstep(.8,.97,n)*smoothstep(.45,.85,l)*.32;',
+      // пустынный ветерок: полосы пыли летят по земле слева направо
+      'vec2 wq=q*vec2(.006,.035)-vec2(t*.35,0.);float dust=ns(wq)*.6+ns(wq*2.3+vec2(-t*.4,t*.05))*.4;dust=smoothstep(.45,.85,dust);',
+      'float gs=smoothstep(.55,.95,ns(q*vec2(.05,.25)-vec2(t*1.6,0.)));',
+      'c.rgb=mix(c.rgb,c.rgb+vec3(.10,.07,.04),m2.g*dust*.55);c.rgb+=m2.g*gs*.035*vec3(1.,.85,.65);',
+      // магический свет: мерцание
+      'float f=.5+.5*sin(t*2.1+ns(uv*24.+t*.35)*6.283);c.rgb*=1.+m.b*(f*.32-.07);c.rgb+=m.b*f*.05*vec3(.6,.8,1.);',
+            // водопад: светлые струи бегут вниз
+      'float fw=ns(vec2(q.x*.35,q.y*.045-t*3.2));c.rgb+=m3.b*(fw-.45)*.28;',
+      'c.rgb*=1.+m3.r*(ns(q*.02+vec2(-t*.04,t*.11))-.5)*.10;',
+      'c.rgb*=1.+m2.b*(ns(q*.035+vec2(0.,t*2.6))-.42)*.38;',
+      // солнечные лучи: медленно скользящие полосы света
+      'float ry=sin((q.x*.7+q.y*.71)*.018-t*.55)*.5+.5;ry=pow(ry,6.)*(.6+.4*sin(t*.4+q.x*.004));c.rgb+=m4*ry*.16*vec3(1.,.93,.75);',
+      'gl_FragColor=c;}'].join('');
+    function tex(src){var x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return x;}
+    function init(){
+      if(gl) return true;
+      cv=document.createElement('canvas'); cv.className='v-anim';
+      gl=cv.getContext('webgl',{premultipliedAlpha:false,preserveDrawingBuffer:false})||cv.getContext('experimental-webgl');
+      if(!gl) return false;
+      function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+      prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+      if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){gl=null;return false;}
+      gl.useProgram(prog);
+      var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      var a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+      gl.uniform1i(gl.getUniformLocation(prog,'img'),0);gl.uniform1i(gl.getUniformLocation(prog,'msk'),1);gl.uniform1i(gl.getUniformLocation(prog,'msk2'),2);gl.uniform1i(gl.getUniformLocation(prog,'msk3'),3);gl.uniform1i(gl.getUniformLocation(prog,'msk4'),4);
+      uT=gl.getUniformLocation(prog,'t');uPx=gl.getUniformLocation(prog,'px');
+      return true;
+    }
+    // маска берётся из папки языка (covers/en/anim/…), чтобы анимация повторяла буквы своего названия;
+    // если для языка своей маски нет — используется общая (русская) из covers/anim/
+    function maskUrl(u){var i=u.lastIndexOf('/');return u.slice(0,i+1)+'anim/'+u.slice(i+1).replace(/\.(jpe?g|png|webp)$/i,'.png');}
+    function baseMask(u){return u.replace(/covers\/(mobile\/)?(en|es|de|ko)\/anim\//,'covers/$1anim/');}
+    function loadMask(im,src,fail){im.onerror=function(){var b=baseMask(src); if(b!==src){im.onerror=fail||null; im.src=b;} else if(fail) fail();}; im.src=src;}
+    function frame(now){ if(!ready) return; gl.uniform1f(uT,(now-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(frame); }
+    function prepare(id,url,img){
+      if(reduce||ANIM_STORIES.indexOf(id)<0) return;
+      var my=++token, m=new Image(), m2=new Image(), m3=new Image(), m4=new Image(), left=4;
+      // маски _2 и _3 необязательны: если их нет — подставляется пустая
+      function empty(){ var e=document.createElement('canvas'); e.width=e.height=1; return e; }
+      m4.onload=m2.onload=m3.onload=m.onload=function(){ if(--left===0) both(); };
+      loadMask(m2,maskUrl(url).replace(/\.png$/,'_2.png'),function(){ m2=empty(); if(--left===0) both(); });
+      loadMask(m3,maskUrl(url).replace(/\.png$/,'_3.png'),function(){ m3=empty(); if(--left===0) both(); });
+      loadMask(m4,maskUrl(url).replace(/\.png$/,'_4.png'),function(){ m4=empty(); if(--left===0) both(); });
+      function both(){
+        var go=function(){
+          if(my!==token||!img.naturalWidth) return;
+          if(!init()) return;
+          var k=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight));
+          cv.width=Math.round(img.naturalWidth*k); cv.height=Math.round(img.naturalHeight*k);
+          gl.viewport(0,0,cv.width,cv.height);
+          gl.activeTexture(gl.TEXTURE0); if(texI)gl.deleteTexture(texI); texI=tex(img);
+          gl.activeTexture(gl.TEXTURE1); if(texM)gl.deleteTexture(texM); texM=tex(m);
+          gl.activeTexture(gl.TEXTURE2); if(texM2)gl.deleteTexture(texM2); texM2=tex(m2);
+          gl.activeTexture(gl.TEXTURE3); if(texM3)gl.deleteTexture(texM3); texM3=tex(m3);
+          gl.activeTexture(gl.TEXTURE4); if(texM4)gl.deleteTexture(texM4); texM4=tex(m4);
+          gl.uniform2f(uPx,1/cv.width,1/cv.height);
+          img.parentNode.insertBefore(cv,img.nextSibling);
+          sync(img); ready=true; t0=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+          cv.classList.add('on');
+        };
+        if(img.complete&&img.naturalWidth) go(); else img.addEventListener('load',go,{once:true});
+      }
+      loadMask(m,maskUrl(url));
+    }
+    function sync(img){ if(!cv||!cv.parentNode) return; cv.style.width=img.style.width; cv.style.height=img.style.height; cv.style.transform=img.style.transform; }
+    function stop(){ token++; ready=false; cancelAnimationFrame(raf); if(cv){cv.classList.remove('on'); if(cv.parentNode)cv.parentNode.removeChild(cv);} }
+    document.addEventListener('visibilitychange',function(){ if(!ready) return; if(document.hidden) cancelAnimationFrame(raf); else raf=requestAnimationFrame(frame); });
+    // маски загружаются заранее, чтобы при открытии заставки анимация стартовала сразу
+    setTimeout(function(){ if(reduce) return; ANIM_STORIES.forEach(function(id){
+      var el=document.querySelector('.card[data-id="'+id+'"] .cover[data-cover]'); if(!el) return;
+      resolveCover(el.dataset.cover,function(r){ var u=maskUrl(r.url); [u,u.replace(/\.png$/,'_2.png'),u.replace(/\.png$/,'_3.png'),u.replace(/\.png$/,'_4.png'),r.url].forEach(function(x){(new Image()).src=x}); });
+    }); },1500);
+    return {prepare:prepare,sync:sync,stop:stop};
+  })();
+
+  /* ---- Серии истории: у историй-сборников второе нажатие на заставку открывает
+     на весь экран горизонтальную карусель серий. Каждая серия — размытая картинка
+     covers/episodes/<id>/ep<номер>.jpg и название поверх. Названия — ключ ep.name
+     (или свой список names: [...] ниже, если у серий будут свои названия). */
+  var EPISODES={'nastoyaschee-volshebstvo':{n:4}};
+  var eps=document.getElementById('eps'), epsTrack=document.getElementById('epsTrack'); var skipPop=false;
+  function epName(cfg,i){ return (cfg.names&&cfg.names[i]) ? (typeof cfg.names[i]==='object'?(cfg.names[i][LANG]||cfg.names[i].ru):cfg.names[i]) : t('ep.name').replace('{n}',i+1); }
+  function openEps(){
+    var cfg=EPISODES[storyId]; if(!cfg) return;
+    epsTrack.innerHTML='';
+    for(var i=0;i<cfg.n;i++){
+      var d=document.createElement('div'); d.className='ep';
+      d.innerHTML='<div class="ep-bg" style="background-image:url(\'covers/episodes/'+storyId+'/ep'+(i+1)+'.jpg\')"></div><div class="ep-name"></div>';
+      d.querySelector('.ep-name').textContent=epName(cfg,i);
+      epsTrack.appendChild(d);
+    }
+    document.getElementById('epsBack').style.backgroundImage=img.src?'url("'+img.src+'")':'';
+    eps.hidden=false; epsTrack.scrollLeft=0;
+    try{history.pushState({eps:1},'')}catch(e){}
+  }
+  function closeEps(fromPop){
+    if(eps.hidden) return false;
+    eps.hidden=true;
+    if(!fromPop){try{if(history.state&&history.state.eps){skipPop=true;history.back()}}catch(e){}}
+    return true;
+  }
+  function epsStep(dir){ var c=epsTrack.querySelector('.ep'); if(!c)return; epsTrack.scrollBy({left:dir*(c.offsetWidth+24),behavior:'smooth'}); }
+  document.getElementById('epsClose').onclick=function(e){e.stopPropagation();closeEps()};
+  document.getElementById('epsPrev').onclick=function(e){e.stopPropagation();epsStep(-1)};
+  document.getElementById('epsNext').onclick=function(e){e.stopPropagation();epsStep(1)};
+  epsTrack.addEventListener('click',function(e){ if(e.target===epsTrack) closeEps(); });
+  epsTrack.addEventListener('wheel',function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ e.preventDefault(); epsTrack.scrollLeft+=e.deltaY; } },{passive:false});
+  var statsBox=document.getElementById('viewerStats'), storyId=null;
+  function statValues(id){var all={};try{all=JSON.parse(localStorage.getItem('ipm_stats')||'{}')}catch(e){} return all[id]||{};}
+  function buildStats(){
+    statsBox.innerHTML=''; statsBox.classList.remove('on');
+    var list=STATS[storyId]; if(!list) return;
+    var vals=statValues(storyId);
+    list.forEach(function(st){
+      var d=document.createElement('div'); d.className='v-stat';
+      d.innerHTML='<img src="stats/'+storyId+'/'+st+'.svg" alt=""><span>'+t('stat.'+st)+'</span><b>'+(+vals[st]||0)+'</b>';
+      statsBox.appendChild(d);
+    });
+  }
+  function placeStats(){
+    if(!statsBox) return;
+    var w=Math.min(W,bw*s), left=Math.max(0,tx), top=Math.max(0,ty);
+    statsBox.style.left=left+'px'; statsBox.style.top=(top+8)+'px'; statsBox.style.width=w+'px';
+  }
+  function toggleStats(){ if(!STATS[storyId]) return; if(!statsBox.classList.contains('on')) buildStats(); statsBox.classList.toggle('on'); placeStats(); }
+  function fit(){
+    W=v.clientWidth; H=v.clientHeight;
+    var k=Math.min(W/img.naturalWidth,H/img.naturalHeight);
+    bw=img.naturalWidth*k; bh=img.naturalHeight*k;
+    img.style.width=bw+'px'; img.style.height=bh+'px';
+    s=1; tx=(W-bw)/2; ty=(H-bh)/2; draw();
+  }
+  function clamp(){
+    var w=bw*s,h=bh*s;
+    tx = w<=W ? (W-w)/2 : Math.min(0,Math.max(W-w,tx));
+    ty = h<=H ? (H-h)/2 : Math.min(0,Math.max(H-h,ty));
+  }
+  function draw(){clamp(); img.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; ANIM.sync(img); placeStats()}
+  function zoomAt(ns,px,py){
+    ns=Math.min(MAXS,Math.max(1,ns));
+    tx=px-(px-tx)*ns/s; ty=py-(py-ty)*ns/s; s=ns; draw();
+  }
+  function open(file,label,id){
+    storyId=id||null; buildStats();
+    hint.textContent=t(EPISODES[storyId]?'viewer.epsHint':STATS[storyId]?'viewer.statsHint':'viewer.hint');
+    img.onerror=null;
+    img.onload=fit;
+    img.alt=label||'';
+    ANIM.stop();
+    resolveCover(file,function(r){img.src=r.url; ANIM.prepare(storyId,r.url,img)});
+    v.hidden=false; document.body.style.overflow='hidden';
+    hint.classList.remove('gone'); clearTimeout(hintTimer); hintTimer=setTimeout(function(){hint.classList.add('gone')},2500);
+    try{history.pushState({viewer:1},'')}catch(e){}
+  }
+  function close(fromPop){
+    if(v.hidden) return;
+    v.hidden=true; ANIM.stop(); img.removeAttribute('src');
+    if(!fromPop){try{if(history.state&&history.state.viewer)history.back()}catch(e){}}
+  }
+  window.addEventListener('popstate',function(){ if(skipPop){skipPop=false;return;} if(closeEps(true)) return; close(true); });
+  document.getElementById('viewerClose').onclick=function(e){e.stopPropagation();close()};
+  document.addEventListener('keydown',function(e){ if(!eps.hidden){ if(e.key==='Escape')closeEps(); else if(e.key==='ArrowRight')epsStep(1); else if(e.key==='ArrowLeft')epsStep(-1); return; } if(e.key==='Escape')close(); });
+  window.addEventListener('resize',function(){if(!v.hidden&&img.naturalWidth)fit()});
+
+  // клик по обложке в любой карточке (и в «Избранном»)
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('.cover[data-cover]'); if(!c||e.target.closest('.heart'))return;
+    var card=c.closest('.card'), h=card&&card.querySelector('h3');
+    open(c.dataset.cover,h?h.textContent:'',card&&card.dataset.id);
+  });
+
+  v.addEventListener('wheel',function(e){
+    e.preventDefault(); var r=v.getBoundingClientRect();
+    zoomAt(s*Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+
+  var downT=null;
+  v.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.v-close'))return;
+    downT=e.target;   // куда нажали (после захвата указателя e.target у pointerup всегда сам просмотрщик)
+    v.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY}; moved=false;
+    if(Object.keys(pts).length===1) img.classList.add('dragging');
+  });
+  v.addEventListener('pointermove',function(e){
+    if(!pts[e.pointerId])return;
+    var ids=Object.keys(pts), r=v.getBoundingClientRect();
+    if(ids.length===1){
+      var dx=e.clientX-pts[e.pointerId].x, dy=e.clientY-pts[e.pointerId].y;
+      if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+      tx+=dx; ty+=dy; draw();
+    }else if(ids.length===2){
+      pts[e.pointerId]={x:e.clientX,y:e.clientY};
+      var a=pts[ids[0]], b=pts[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(lastDist) zoomAt(s*d/lastDist,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);
+      lastDist=d; moved=true; return;
+    }
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  });
+  function up(e){
+    if(!pts[e.pointerId])return;
+    var wasSingle=Object.keys(pts).length===1;
+    delete pts[e.pointerId]; lastDist=0;
+    if(!Object.keys(pts).length) img.classList.remove('dragging');
+    if(wasSingle&&!moved&&e.type==='pointerup'){
+      var now=Date.now(), r=v.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+      if(now-lastTap<300){ zoomAt(s>1.05?1:2.5,px,py); lastTap=0; return; }   // двойной тап/клик
+      lastTap=now;
+      // история-сборник: одиночное нажатие на экран/заставку — карусель серий
+      if(EPISODES[storyId] && (downT===v||downT===img) && s<=1.05){ setTimeout(function(){ if(lastTap===now) openEps(); },300); }
+      // одиночный клик по фону вне картинки — закрыть
+      else if(downT===v && s<=1.05){ setTimeout(function(){ if(lastTap===now) close(); },300); }
+      // одиночный клик по самой картинке — показать / спрятать статы истории
+      else if(downT===img){ setTimeout(function(){ if(lastTap===now) toggleStats(); },300); }
+    }
+  }
+  v.addEventListener('pointerup',up); v.addEventListener('pointercancel',up);
+})();
+
+/* ================= ЗАПУСК ИГР =================
+   Каждая история ищет свою игру в папке games/<id карточки>/index.html
+   (например games/aliy-rassvet, games/tma-serdca). Если игра там есть —
+   кнопка становится «Играть», статус — «Выходит». Если нет — «Скоро». */
+function gameUrl(card){return 'games/'+card.dataset.id+'/index.html'}
+function setPlayable(card,on){
+  card.querySelectorAll('.play').forEach(function(b){
+    b.disabled=!on; b.classList.toggle('soon',!on);
+    var key=on?'card.play':'card.soon'; b.setAttribute('data-i18n',key); b.textContent=t(key);
+  });
+  var badge=card.querySelector('.badge'); if(badge) badge.style.display=on?'none':'';
+}
+document.querySelectorAll('#storyCards .card[data-id]').forEach(function(card){
+  // обычный GET (а не HEAD): так проверка работает в любом сервере, включая встроенный сервер IDEA
+  fetch(gameUrl(card),{cache:'no-store'}).then(function(r){
+    var on=r.ok; card.dataset.status=on?'ongoing':(card.dataset.status==='done'?'done':'soon');
+    document.querySelectorAll('.card[data-id="'+card.dataset.id+'"]').forEach(function(c){setPlayable(c,on)});
+    document.dispatchEvent(new Event('langchange'));
+  }).catch(function(){});
+});
+// клик «Играть» в любой карточке (и в «Избранном»)
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.card .play'); if(!b||b.disabled) return;
+  var card=b.closest('.card'), h=card.querySelector('h3'), title=h?h.firstChild.textContent:'';
+  var m=document.querySelector('#modal .modalbox h2'); if(m){m.removeAttribute('data-i18n');m.textContent=title}
+  document.getElementById('gameframe').title=title;
+  openGame(gameUrl(card));
+});
+document.getElementById('langSelect').onchange=function(){applyLang(this.value)};
+applyLang();
+
+/* ================= АККАУНТ: вход по логину и паролю, синхронизация между устройствами =================
+   Сервер — Supabase. В облако уходит всё, что сайт и игры хранят в браузере с приставкой ipm_
+   (профиль, избранное, настройки, статы, сохранения игр). При входе на другом устройстве
+   облачные данные подтягиваются, страница обновляется. */
+(function(){
+  var SB_URL='https://nmpurpeiozwchzlilxbr.supabase.co';
+  var SB_KEY='sb_publishable_JvKBZjNBfXHlyGlMq2_Plw_5Vj7zpVK';
+  var DOMAIN='players.talesparallelworlds.github.io';
+  var META={'ipm_sync_at':1,'ipm_sync_user':1};
+  var $=function(id){return document.getElementById(id)};
+  var box=$('account'); if(!box) return;
+  if(!window.supabase||!window.supabase.createClient){ $('accMsg').textContent=t('acc.offline'); return; }
+  // lock: без navigator.locks — иначе вход/регистрация иногда «зависают» навсегда (несколько вкладок, уснувшая вкладка)
+  var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{lock:async function(n,t,fn){return await fn()}}});
+  // любой запрос к серверу — не дольше 15 секунд, иначе «Не получилось»
+  function T(p){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},15000)})])}
+  var user=null, login='', lastPushed=null, busy=false, timer=null;
+
+  function msg(key,ok){var m=$('accMsg'); m.textContent=key?t(key):''; m.classList.toggle('ok',!!ok);}
+  function validLogin(l){return l.length>=3&&l.length<=24&&/^[\p{L}\p{N}_.\-]+$/u.test(l)}
+  function randomEmail(){var a=new Uint8Array(10);crypto.getRandomValues(a);return 'u_'+Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')+'@'+DOMAIN}
+
+  function snapshot(){
+    var d={};
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k&&k.indexOf('ipm_')===0&&!META[k]) d[k]=localStorage.getItem(k);}
+    return d;
+  }
+  function stable(d){return JSON.stringify(Object.keys(d).sort().map(function(k){return [k,d[k]]}))}
+  function applyData(d){
+    var rm=[]; for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k&&k.indexOf('ipm_')===0&&!META[k]&&!(k in d)) rm.push(k);}
+    rm.forEach(function(k){localStorage.removeItem(k)});
+    Object.keys(d).forEach(function(k){ if(typeof d[k]==='string') localStorage.setItem(k,d[k]); });
+  }
+  function show(){
+    var on=!!user;
+    $('accForm').hidden=on; $('accIn').hidden=!on;
+    $('accSub').textContent=t(on?'acc.subIn':'acc.sub');
+    if(on) $('accWho').textContent=login;
+    editMode(false);
+  }
+  // смена логина/пароля открывается только по кнопке — на экране всегда одна форма
+  function editMode(on){ $('accChange').hidden=!on; $('accBtns').hidden=on; if(on){ $('accNewLogin').value=login||''; $('accNewLogin').focus(); } else { $('accNewPass').value=''; } }
+  function syncState(key){ var s=$('accSync'); if(s) s.textContent=key?t(key):''; }
+
+  async function push(force){
+    if(!user||busy) return;
+    var d=snapshot(), s=stable(d);
+    if(!force&&s===lastPushed) return;
+    busy=true; syncState('acc.syncing');
+    var r=await sb.from('saves').update({data:d,updated_at:new Date().toISOString()}).eq('user_id',user.id).select('updated_at');
+    busy=false;
+    if(!r.error&&r.data&&!r.data.length){   // строки ещё нет — создаём
+      r=await sb.from('saves').insert({user_id:user.id,login:login,data:d}).select('updated_at');
+    }
+    if(r.error||!r.data||!r.data.length){ syncState('acc.syncErr'); return; }
+    lastPushed=s; localStorage.setItem('ipm_sync_at',r.data[0].updated_at); syncState('acc.synced');
+  }
+  // облако новее, чем то, что видело это устройство, — забираем
+  async function pull(){
+    var r=await sb.from('saves').select('login,data,updated_at').eq('user_id',user.id).maybeSingle();
+    if(r.error) return 'err';
+    if(!r.data) return 'none';
+    login=r.data.login||login;
+    var seen=localStorage.getItem('ipm_sync_at');
+    if(!seen||new Date(r.data.updated_at)>new Date(seen)){
+      applyData(r.data.data||{});
+      localStorage.setItem('ipm_sync_at',r.data.updated_at);
+      lastPushed=stable(snapshot());
+      return 'applied';
+    }
+    return 'same';
+  }
+  function reloadOnce(){ try{ if(sessionStorage.getItem('ipm_sync_reload')) return; sessionStorage.setItem('ipm_sync_reload','1'); }catch(e){} location.reload(); }
+  function startAuto(){
+    clearInterval(timer); timer=setInterval(function(){push()},5000);
+  }
+  window.addEventListener('storage',function(e){ if(user&&e.key&&e.key.indexOf('ipm_')===0) setTimeout(function(){push()},800); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) push(); });
+
+  async function afterSignIn(u,isNew){
+    user=u; localStorage.setItem('ipm_sync_user',u.id);
+    if(isNew){ await push(true); }
+    else { var r=await pull(); if(r==='applied'){ reloadOnce(); return; } await push(); }
+    show(); startAuto();
+  }
+
+  $('accForm').addEventListener('submit',async function(e){
+    e.preventDefault(); try{ await signIn(); }catch(err){ console.warn(err); msg('acc.err'); }
+  });
+  async function signIn(){
+    var l=$('accLogin').value.trim(), p=$('accPass').value;
+    if(!l||!p){msg('acc.fill');return}
+    msg('acc.wait',true);
+    var r=await T(sb.rpc('email_for_login',{p_login:l}));
+    if(r.error||!r.data){msg('acc.wrong');return}
+    var s=await T(sb.auth.signInWithPassword({email:r.data,password:p}));
+    if(s.error||!s.data.user){msg('acc.wrong');return}
+    // на этом устройстве раньше был другой аккаунт — данные берём из облака
+    if(localStorage.getItem('ipm_sync_user')!==s.data.user.id) localStorage.removeItem('ipm_sync_at');
+    login=l; $('accPass').value=''; msg('acc.signedIn',true);
+    await afterSignIn(s.data.user,false);
+  }
+
+  $('accSignUp').onclick=async function(){
+    try{ await signUp(); }catch(err){ console.warn(err); msg('acc.err'); }
+  };
+  async function signUp(){
+    var l=$('accLogin').value.trim(), p=$('accPass').value;
+    if(!validLogin(l)){msg('acc.badLogin');return}
+    if(p.length<6){msg('acc.shortPass');return}
+    msg('acc.wait',true);
+    var taken=await T(sb.rpc('login_taken',{p_login:l}));
+    if(taken.error){msg('acc.err');return}
+    if(taken.data){msg('acc.taken');return}
+    var s=await T(sb.auth.signUp({email:randomEmail(),password:p}));
+    if(s.error||!s.data.user||!s.data.session){msg('acc.err');return}
+    var ins=await T(sb.from('saves').insert({user_id:s.data.user.id,login:l,data:snapshot()}));
+    if(ins.error){ await sb.auth.signOut(); msg(ins.error.code==='23505'?'acc.taken':'acc.err'); return; }
+    login=l; $('accPass').value=''; localStorage.removeItem('ipm_sync_at');
+    msg('acc.created',true);
+    await afterSignIn(s.data.user,true);
+  }
+
+  $('accChange').addEventListener('submit',async function(e){
+    e.preventDefault(); if(!user) return;
+    var nl=$('accNewLogin').value.trim(), np=$('accNewPass').value, done=false;
+    if(nl&&nl!==login){
+      if(!validLogin(nl)){msg('acc.badLogin');return}
+      var r=await sb.from('saves').update({login:nl}).eq('user_id',user.id);
+      if(r.error){msg(r.error.code==='23505'?'acc.taken':'acc.err');return}
+      login=nl; done=true;
+    }
+    if(np){
+      if(np.length<6){msg('acc.shortPass');return}
+      var u=await sb.auth.updateUser({password:np});
+      if(u.error){msg('acc.err');return}
+      done=true;
+    }
+    $('accNewLogin').value=''; $('accNewPass').value='';
+    if(done){show(); msg('acc.changed',true);}
+  });
+
+  $('accEdit').onclick=function(){ editMode(true); };
+  $('accCancel').onclick=function(){ editMode(false); };
+  $('accOut').onclick=async function(){ await push(); await sb.auth.signOut(); user=null; clearInterval(timer); show(); syncState(''); msg('acc.signedOut',true); };
+
+  document.addEventListener('langchange',show);
+  // уже вошли раньше на этом устройстве
+  sb.auth.getSession().then(async function(r){
+    var s=r.data&&r.data.session;
+    if(s&&s.user){
+      user=s.user;
+      var res=await pull();
+      if(res==='applied'){ reloadOnce(); return; }
+      try{sessionStorage.removeItem('ipm_sync_reload')}catch(e){}
+      await push(); show(); startAuto();
+    } else show();
+  });
+})();
+
+
+/* ================= НОВОСТИ =================
+   Новую новость добавить сюда (сверху — самая свежая). Картинки — в папке news/:
+   <id>.jpg (компьютер), <id>_m.jpg (телефон), <id>_t.jpg (маленькая для списка).
+   Прочитанные запоминаются (ipm_news_read) и переносятся в аккаунт. */
+(function(){
+  // from: новость появится только с этого момента (время МСК, +03:00)
+  // noMobile: у новости нет вертикальной картинки — на телефоне показывается обычная
+  var NEWS=[
+    {id:'2026-12-new-year', date:'2026-12-31', title:'news.n2', from:'2026-12-31T23:59:00+03:00'},
+    {id:'2026-11-new-stories', date:'2026-11-13', title:'news.n1'},
+    {id:'2026-11-first-story', date:'2026-11-06', title:'news.n0'}
+  ];
+  var btn=document.getElementById('newsBtn'), list=document.getElementById('newsList'),
+      view=document.getElementById('newsView'), img=document.getElementById('newsImg');
+  var read=[]; try{read=JSON.parse(localStorage.getItem('ipm_news_read')||'[]')}catch(e){}
+  var queue=[];
+  function store(){try{localStorage.setItem('ipm_news_read',JSON.stringify(read))}catch(e){}}
+  // непрочитанные показываются по порядку выхода: сначала самая ранняя
+  function live(){var now=Date.now();return NEWS.filter(function(n){return !n.from||now>=Date.parse(n.from)})}
+  function unread(){return live().filter(function(n){return read.indexOf(n.id)<0}).sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:0})}
+  function fmt(d){try{return new Date(d+'T12:00:00').toLocaleDateString(LANG==='ko'?'ko-KR':LANG,{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+  function render(){
+    btn.classList.toggle('unread',unread().length>0);
+    list.innerHTML='<h4>'+t('news.all')+'</h4>';
+    live().forEach(function(n){
+      var b=document.createElement('button'); b.type='button'; b.className='news-item'+(read.indexOf(n.id)<0?' new':'');
+      b.innerHTML='<img src="news/'+n.id+'_t.jpg" alt=""><span><b></b><small></small></span>';
+      b.querySelector('b').textContent=t(n.title); b.querySelector('small').textContent=fmt(n.date);
+      b.onclick=function(){queue=[];openNews(n)};
+      list.appendChild(b);
+    });
+  }
+  function openNews(n){
+    img.src='news/'+n.id+(isPhone()&&!n.noMobile?'_m':'')+'.jpg'; img.alt=t(n.title);
+    view.classList.add('on'); view.setAttribute('aria-hidden','false');
+    if(read.indexOf(n.id)<0){read.push(n.id);store();}
+    render();
+  }
+  function closeNews(){
+    view.classList.remove('on'); view.setAttribute('aria-hidden','true');
+    if(queue.length){ setTimeout(function(){openNews(queue.shift())},350); return; }
+    // всё прочитано — рядом со значком список всех новостей
+    if(!unread().length) setTimeout(function(){list.classList.add('on');btn.classList.add('open')},350);
+  }
+  btn.onclick=function(e){
+    e.stopPropagation();
+    var u=unread();
+    if(u.length){ list.classList.remove('on'); queue=u.slice(1); openNews(u[0]); return; }
+    var on=!list.classList.contains('on'); list.classList.toggle('on',on); btn.classList.toggle('open',on);
+  };
+  document.getElementById('newsClose').onclick=function(e){e.stopPropagation();closeNews()};
+  view.addEventListener('click',function(e){ if(e.target===view) closeNews(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&view.classList.contains('on')) closeNews(); });
+  document.addEventListener('click',function(e){ if(list.classList.contains('on')&&!list.contains(e.target)&&e.target!==btn){list.classList.remove('on');btn.classList.remove('open')} });
+  document.addEventListener('langchange',render);
+  render();
+  // если сайт открыт в момент выхода новости — значок сам загорится
+  var shown=live().length;
+  setInterval(function(){var k=live().length;if(k!==shown){shown=k;render();}},20000);
+})();
+</script>
+</body></html>

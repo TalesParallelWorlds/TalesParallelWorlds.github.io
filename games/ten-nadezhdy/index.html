@@ -110,13 +110,35 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     }, wait);
   }
 
+  // Файл игры больше 100 МБ лежит на сайте частями (.part1, .part2 …): GitHub не принимает файлы больше 100 МБ.
+  // Если рядом есть файл .parts (в нём число частей) — скачиваем части и склеиваем, иначе грузим как обычно.
+  function ipmLoadParts(url, done) {
+    fetch(url + '.parts', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.text() : ''; }, function () { return ''; })
+      .then(function (t) {
+        var n = parseInt(t, 10);
+        if (!(n > 0)) { done(url, false); return; }
+        var finished = 0, jobs = [];
+        for (var i = 1; i <= n; i++) {
+          jobs.push(fetch(url + '.part' + i).then(function (r) {
+            if (!r.ok) throw new Error('часть файла игры: ' + r.status);
+            return r.blob();
+          }).then(function (b) { finished++; setProgress(0.6 * finished / n); return b; }));
+        }
+        Promise.all(jobs)
+          .then(function (blobs) { done(URL.createObjectURL(new Blob(blobs)), true); })
+          .catch(function (e) { showError(e.message); });
+      });
+  }
+
   var script = document.createElement("script");
   script.src = loaderUrl;
-  script.onload = function () {
-    createUnityInstance(canvas, config, setProgress)
+  script.onload = function () { ipmLoadParts(config.dataUrl, function (dataUrl, split) {
+    config.dataUrl = dataUrl;
+    createUnityInstance(canvas, config, split ? function (p) { setProgress(0.6 + 0.4 * p); } : setProgress)
       .then(function (unityInstance) { window.unityInstance = unityInstance; setProgress(1); hideLoader(); })
       .catch(function (message) { showError(message); });
-  };
+  }); };
   script.onerror = function () { showError('Файлы игры не найдены (' + loaderUrl + ').'); };
   document.body.appendChild(script);
 </script>

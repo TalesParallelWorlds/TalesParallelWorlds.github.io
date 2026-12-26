@@ -1,0 +1,58 @@
+.books-profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,340px);gap:clamp(20px,4vw,48px);align-items:start;max-width:1000px;margin:auto}
+.books-profile-layout .profile{grid-column:1;grid-row:1;width:100%;max-width:none;box-sizing:border-box}
+.books-entry{grid-column:2;grid-row:1;width:100%;border:1px solid #aa7b515c;border-radius:20px;padding:0;overflow:hidden;background:#261923;color:#fff4df;cursor:pointer;text-align:left;box-shadow:0 12px 30px #0e080e72}
+.books-entry-art{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:#251710 url("shelf.webp") center/cover no-repeat}
+.books-entry-spines{display:flex;align-items:end;gap:4px;position:absolute;bottom:22%;left:50%;height:42%;transform:translateX(-50%);filter:drop-shadow(3px 4px 3px #0d0708bb)}
+.books-entry-spines i{width:clamp(10px,4vw,22px);height:86%;transform-origin:bottom center;border-radius:3px 3px 2px 2px;border:1px solid #dcb27763;background:linear-gradient(180deg,transparent 11%,#eecc815c 11% 14%,transparent 14% 82%,#eecc815c 82% 85%,transparent 85%),linear-gradient(90deg,#351520,#873941 40%,#4b202a);animation:books-spine-touch 6s ease infinite;animation-delay:calc(var(--spine-order,0) * 110ms)}
+.books-entry-spines i:nth-child(2){--spine-order:1;height:100%;background-color:#2d3f33;background-blend-mode:screen,luminosity}.books-entry-spines i:nth-child(3){--spine-order:2;height:91%}.books-entry-spines i:nth-child(4){--spine-order:3;height:95%;background-color:#273952;background-blend-mode:screen,luminosity}.books-entry-spines i:nth-child(5){--spine-order:4;height:83%}
+@keyframes books-spine-touch{0%,28%,100%{transform:translateY(0) rotate(0)}9%{transform:translateY(-5px) rotate(5deg)}18%{transform:translateY(-1px) rotate(-2deg)}}
+.books-entry-label{display:flex;justify-content:space-between;align-items:center;padding:11px 16px 13px;font:600 clamp(21px,4vw,29px)/1.1 "Cormorant Garamond",Georgia,serif}.books-entry-arrow{font:400 18px system-ui;color:#edc593}
+.books-dialog{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;border:0;padding:0;background:#160e16;color:#fff2df;overflow:auto;overscroll-behavior:contain}
+.books-dialog::backdrop{background:#160e16}
+.books-dialog[open]{background:radial-gradient(ellipse at 50% 40%,#492b32,#160e16 72%)}
+body.books-active{overflow:hidden}
+.books-shell{box-sizing:border-box;min-height:100%;max-width:1060px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,28px)}
+.books-header{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.books-header h2{margin:0;font:600 clamp(34px,6vw,66px)/1 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+.books-control{box-sizing:border-box;min-height:44px;border:1px solid #be936971;border-radius:999px;background:#30202a;color:#fff0d9;padding:8px 17px;font:500 13px/1.2 Montserrat,system-ui,sans-serif;cursor:pointer}
+.books-control:hover,.books-control[aria-pressed=true]{background:#5b3240;border-color:#deb88c}
+.books-control:focus-visible,.books-entry:focus-visible,.books-volume-choice:focus-visible,.books-turntable:focus-visible{outline:2px solid #ffdc9e;outline-offset:4px}
+.books-close{flex:none;padding:0;width:44px;font:400 29px/1 Georgia,serif}.books-header #booksBack{margin:0 0 12px}
+.books-shelf{position:relative;display:grid;place-items:end center;box-sizing:border-box;min-height:240px;aspect-ratio:3/2;max-height:68vh;padding:0;border:1px solid #cfa37478;border-radius:20px;background:#26170f url("shelf.webp") center / 100% 100% no-repeat;box-shadow:0 22px 65px #0b050bd1}
+.books-volumes{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);display:flex;align-items:end;justify-content:center;gap:7px;isolation:isolate}
+.books-volume-choice{--spine-center:#873949;--spine-edge:#381722;--spine-gilt:#f2d2a0;position:relative;display:grid;place-items:center;box-sizing:border-box;width:clamp(34px,6.6vw,63px);height:clamp(116px,min(32vw,36vh),238px);padding:16px 3px;border:1px solid #d5aa7389;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,transparent 11%,#f0ca7d80 11.6% 12.2%,transparent 13% 87%,#f0ca7d80 87.6% 88.2%,transparent 89%),linear-gradient(90deg,var(--spine-edge),var(--spine-center) 43%,var(--spine-edge));color:var(--spine-gilt);cursor:pointer;box-shadow:4px 5px 8px #0e080cc9,inset 2px 0 3px #ffd5a126;transform-origin:bottom center;transition:transform .28s ease}
+.books-volume-choice[data-book=ten-nadezhdy]{--spine-center:#405677;--spine-edge:#182636;height:clamp(108px,min(29vw,33vh),220px)}
+.books-volume-choice::after{content:"";position:absolute;inset:5px;border:1px solid #e6bc7e40;border-radius:3px;pointer-events:none}
+.books-volume-choice span{writing-mode:vertical-rl;font:700 clamp(15px,2.4vw,25px)/1.08 "Cormorant Garamond",Georgia,serif;text-shadow:0 1px 3px #000b}
+.books-volume-choice:hover,.books-volume-choice:focus-visible{transform:translateY(-8px) rotate(-2deg);z-index:1}
+.books-inspect{display:grid;justify-items:center;gap:7px}
+.books-shelf[hidden],.books-inspect[hidden],.books-control[hidden]{display:none}
+.books-turntable{--book-w:clamp(174px,min(65vw,44vh),300px);--book-d:clamp(22px,6vw,36px);position:relative;width:min(100%,550px);height:calc(var(--book-w) * 1.55 + 28px);display:grid;place-items:center;perspective:1050px;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
+.books-turntable:active{cursor:grabbing}
+.books-model{position:relative;width:var(--book-w);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateX(var(--books-tilt,-7deg)) rotateY(var(--books-turn,-16deg));transition:transform .56s cubic-bezier(.22,.85,.25,1);pointer-events:none}
+.books-model.books-dragging{transition:none}
+.books-face{position:absolute;box-sizing:border-box;backface-visibility:hidden}
+.books-front,.books-rear{inset:0;border:1px solid #b68b5c;border-radius:4px}
+.books-front{transform:translateZ(calc(var(--book-d) / 2));background:#591e2a;box-shadow:0 13px 36px #16090eab}
+.books-front img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.books-rear{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12%;text-align:center;transform:rotateY(180deg) translateZ(calc(var(--book-d) / 2));background:radial-gradient(ellipse at top,#6f3444,#3c1b2a 76%);color:#fff3dc;box-shadow:inset 0 0 35px #220a18}
+.books-rear::after{content:"";position:absolute;inset:7px;border:1px solid #c79d647a;pointer-events:none}
+.books-rear-rule{font-size:clamp(21px,4vw,33px);color:#f3c98c;line-height:1}
+.books-rear h3{margin:10px 0;font:600 clamp(23px,5vw,36px)/1 "Cormorant Garamond",Georgia,serif}
+.books-rear p{margin:0;font:500 clamp(13px,3vw,16px)/1.43 Georgia,serif}
+.books-spine,.books-fore{top:0;bottom:0;width:var(--book-d)}
+.books-spine{left:calc(var(--book-d) / -2);transform:rotateY(-90deg);display:grid;place-items:center;border:1px solid #a4774d;border-radius:3px;background:linear-gradient(90deg,#351822,#743449 52%,#32141e);color:#f6d29c}
+.books-spine span{writing-mode:vertical-rl;font:700 clamp(13px,2.4vw,21px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.books-fore{right:calc(var(--book-d) / -2);transform:rotateY(90deg);background:repeating-linear-gradient(0deg,#c59f78 0 1px,#e6c6a2 2px 4px)}
+.books-top,.books-bottom{left:0;right:0;height:var(--book-d);background:repeating-linear-gradient(90deg,#bf9a76 0 1px,#e6c9aa 2px 4px)}
+.books-top{top:calc(var(--book-d) / -2);transform:rotateX(90deg)}.books-bottom{bottom:calc(var(--book-d) / -2);transform:rotateX(-90deg)}
+.books-hint{margin:0;text-align:center;color:#e3c9b8;font:500 12px/1.35 Montserrat,system-ui,sans-serif}
+.books-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:5px}
+.books-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media(max-width:720px){.books-profile-layout{display:flex;flex-direction:column;gap:18px}.books-entry{max-width:520px;align-self:center}.books-entry-art{aspect-ratio:2.15;background-size:100% 100%}.books-entry-spines{bottom:22%;height:49%}.books-shell{justify-content:flex-start}.books-dialog[open] .books-shelf{margin-top:5vh}.books-turntable{--book-w:clamp(170px,min(64vw,43vh),280px)}}
+@media(prefers-reduced-motion:reduce){.books-entry-spines i{animation:none}.books-model,.books-volume-choice{transition:none}}
+
+
+.books-model[data-book="ten-nadezhdy"] .books-rear{background:radial-gradient(ellipse at top,#34465f,#172334 76%);box-shadow:inset 0 0 35px #0f1726}
+.books-model[data-book="ten-nadezhdy"] .books-spine{background:linear-gradient(90deg,#182637,#3f5674 52%,#152030)}
+.books-model[data-book="ten-nadezhdy"] .books-front{background:#203349}

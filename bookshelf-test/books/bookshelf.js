@@ -16,10 +16,10 @@
   const rearText = dialog.querySelector('#booksRearText');
   const accessibleBlurb = dialog.querySelector('#booksAccessibleBlurb');
   const spine = dialog.querySelector('#booksSpineTitle');
-  const front = dialog.querySelector('#booksFront');
+  const front = dialog.querySelector('.books-front');
 
   // Use the story card as the source for localized titles and blurbs.
-  const books = { 'aliy-rassvet': '/bookshelf-test/books/aliy-rassvet.webp', 'ten-nadezhdy': '/bookshelf-test/books/ten-nadezhdy.webp' };
+  const books = { 'aliy-rassvet': 'books/aliy-rassvet.webp', 'ten-nadezhdy': 'books/ten-nadezhdy.webp', 'tma-serdca': 'books/tma-serdca.webp' };
   const labels = {
     ru: { shelf: 'Книжная полка', back: '← На полку', close: 'Закрыть', hint: 'Потяните книгу, чтобы повернуть', cover: 'Обложка', blurb: 'Аннотация' },
     en: { shelf: 'Bookshelf', back: '← Back to shelf', close: 'Close', hint: 'Drag the book to rotate it', cover: 'Cover', blurb: 'Blurb' },
@@ -28,6 +28,23 @@
     ko: { shelf: '책장', back: '← 책장으로', close: '닫기', hint: '책을 드래그하여 돌려 보세요', cover: '표지', blurb: '줄거리' }
   };
   let activeChoice = null;
+  let request = 0;
+  const coverCache = new Map();
+
+  function loadCover(id) {
+    if (!coverCache.has(id)) {
+      const image = new Image(720, 1080);
+      image.id = 'booksFront';
+      image.alt = '';
+      image.draggable = false;
+      image.src = books[id];
+      coverCache.set(id, image.decode().then(() => image).catch(error => {
+        coverCache.delete(id);
+        throw error;
+      }));
+    }
+    return coverCache.get(id);
+  }
   let angle = -16;
   let tilt = -7;
   let drag = null;
@@ -48,7 +65,7 @@
 
     const id = activeChoice.dataset.book;
     const story = document.querySelector('#stories [data-id="' + id + '"]');
-    const title = story?.querySelector('h3 span')?.textContent || activeChoice.querySelector('span').textContent;
+    const title = story?.querySelector('h3 span, h3[data-i18n]')?.textContent || activeChoice.querySelector('span').textContent;
     heading.textContent = title;
     rearTitle.textContent = title;
     spine.textContent = title;
@@ -78,11 +95,13 @@
   }
 
   function showShelf(restoreFocus) {
+    request++;
     const previous = activeChoice;
     activeChoice = null;
     shelf.hidden = false;
     inspection.hidden = true;
     back.hidden = true;
+    heading.classList.add('books-sr');
     heading.setAttribute('data-books-text', 'shelf');
     accessibleBlurb.textContent = '';
     localize();
@@ -93,17 +112,27 @@
     showShelf(false);
     if (!dialog.open) dialog.showModal();
     document.body.classList.add('books-active');
+    Object.keys(books).forEach(id => loadCover(id).catch(() => {}));
   });
 
-  shelf.addEventListener('click', event => {
+  shelf.addEventListener('click', async event => {
     const choice = event.target.closest('[data-book]');
     if (!choice || !books[choice.dataset.book]) return;
+    const ticket = ++request;
+    let image;
+    try {
+      image = await loadCover(choice.dataset.book);
+    } catch {
+      return;
+    }
+    if (!dialog.open || request !== ticket) return;
     activeChoice = choice;
-    front.src = books[choice.dataset.book];
+    front.replaceChildren(image);
     model.dataset.book = choice.dataset.book;
     shelf.hidden = true;
     inspection.hidden = false;
     back.hidden = false;
+    heading.classList.remove('books-sr');
     heading.removeAttribute('data-books-text');
     model.classList.add('books-dragging');
     angle = -16;
@@ -122,6 +151,7 @@
     showShelf(true);
   });
   dialog.addEventListener('close', () => {
+    request++;
     document.body.classList.remove('books-active');
     if (entry.getClientRects().length) entry.focus();
   });

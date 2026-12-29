@@ -499,11 +499,12 @@ if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mp
 </div></div></section>
 <section id="profile" class="view"><div class="panel"><div class="section-title" data-i18n="nav.profile">Профиль</div>
 <div class="books-profile-layout">
-  <button type="button" class="books-entry" id="booksEntry" aria-haspopup="dialog">
+  <button type="button" class="books-entry" id="booksEntry" aria-haspopup="dialog" aria-label="Открыть книжную полку" data-books-label="shelf">
     <span class="books-entry-art" aria-hidden="true">
+      <span class="books-frame-left"></span><span class="books-frame-right"></span><span class="books-frame-top"></span>
       <span class="books-entry-spines"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
-    <span class="books-entry-label"><span data-books-text="shelf">Книжная полка</span><span class="books-entry-arrow" aria-hidden="true">↗</span></span>
+    <span class="books-entry-arrow" aria-hidden="true">↗</span>
   </button>
   <div class="profile">
   <div class="avatar" id="avatar" title="Сменить фото" data-i18n-attr="title:profile.changePhoto"><span id="avatarLetter">✦</span><div class="hint" data-i18n="profile.changePhoto">Сменить фото</div></div>
@@ -1563,7 +1564,7 @@ applyLang();
   // новости с popupUntil — сами открываются (один раз за посещение сайта)
   var popped={};
   function autoPop(){
-    if(document.body.classList.contains('splash')||view.classList.contains('on')) return;
+    if(document.body.classList.contains('splash')||document.body.classList.contains('books-active')||view.classList.contains('on')) return;
     var gl=document.getElementById('giftLayer'); if(gl&&gl.classList.contains('on')) return;
     var gm=document.getElementById('modal'); if(gm&&gm.classList.contains('open')) return;
     var now=Date.now();
@@ -1651,7 +1652,7 @@ applyLang();
   function check(){
     var now=Date.now();
     if(isSeen(GIFT.id)||now<Date.parse(GIFT.from)||now>Date.parse(GIFT.notifyUntil)) return;
-    if(document.body.classList.contains('splash')||layer.classList.contains('on')) return;
+    if(document.body.classList.contains('splash')||document.body.classList.contains('books-active')||layer.classList.contains('on')) return;
     var gm=$('modal'); if(gm&&gm.classList.contains('open')) return;
     var nv=$('newsView'); if(nv&&nv.classList.contains('on')) return;
     layer.classList.remove('showcard'); layer.classList.add('on'); layer.setAttribute('aria-hidden','false'); bells();
@@ -1683,7 +1684,7 @@ applyLang();
     <header class="books-header">
       <div>
         <button type="button" id="booksBack" class="books-control" hidden data-books-text="back">← На полку</button>
-        <h2 id="booksHeading" data-books-text="shelf">Книжная полка</h2>
+        <h2 id="booksHeading" class="books-sr" data-books-text="shelf">Книжная полка</h2>
       </div>
       <button type="button" class="books-control books-close" id="booksClose" aria-label="Закрыть" data-books-label="close" autofocus>×</button>
     </header>
@@ -1695,14 +1696,17 @@ applyLang();
         <button type="button" class="books-volume-choice" data-book="ten-nadezhdy">
           <span data-i18n="ten.title">Тень Надежды</span>
         </button>
+        <button type="button" class="books-volume-choice" data-book="tma-serdca">
+          <span data-i18n="tma.title">Тьма сердца</span>
+        </button>
       </div>
     </div>
     <section class="books-inspect" id="booksInspect" hidden>
       <div class="books-turntable" id="booksTurntable" tabindex="0" role="group" aria-describedby="booksHint">
         <div class="books-model" id="booksModel" aria-hidden="true">
-          <div class="books-face books-front"><img id="booksFront" src="/bookshelf-test/books/aliy-rassvet.webp" alt="" width="600" height="900" draggable="false"></div>
+          <div class="books-face books-front"></div>
           <div class="books-face books-rear">
-            <div class="books-rear-rule" aria-hidden="true">❦</div>
+            <div class="books-rear-rule" aria-hidden="true"></div>
             <h3 id="booksRearTitle"></h3>
             <p id="booksRearText"></p>
           </div>

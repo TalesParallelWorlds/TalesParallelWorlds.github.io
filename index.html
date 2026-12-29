@@ -440,6 +440,7 @@ if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign
 // телефон + мобильный дизайн: не грузить горизонтальные заставки из разметки, сразу ставится вертикальная
 if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mphone');})();
 </script>
+<link rel="stylesheet" href="/books/bookshelf.css">
 </head>
 <body class="splash">
 <div class="app"><div class="bg"></div><canvas id="starfield"></canvas>
@@ -495,7 +496,15 @@ if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mp
 <article class="card" data-id="zolotye-okovy" data-status="soon" data-genres="adult"><button class="heart" aria-label="В избранное" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.4-9.3C1.2 7.6 3.5 4 7.1 4c2.1 0 3.8 1.2 4.9 2.8C13.1 5.2 14.8 4 16.9 4c3.6 0 5.9 3.6 4.5 7.2-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></button><div class="cover" data-cover="cover_zolotye_okovy.jpg" style="background-image:url('covers/cover_zolotye_okovy.jpg')" role="img" aria-label="Золотые оковы" data-i18n-attr="aria-label:s17.title"></div><div class="card-head"><h3 data-i18n="s17.title">Золотые оковы</h3><span class="badge" data-i18n="card.soonBadge">История скоро появится</span></div><p data-i18n-html="s17.desc">Древней Грецией правит сила, власть, золото, разврат... Но всем всё вернётся сполна и по справедливости.</p><button class="play soon" disabled data-i18n="card.soon">Скоро</button></article>
 </div></div></section>
 <section id="profile" class="view"><div class="panel"><div class="section-title" data-i18n="nav.profile">Профиль</div>
-<div class="profile">
+<div class="books-profile-layout">
+  <button type="button" class="books-entry" id="booksEntry" aria-haspopup="dialog" aria-label="Открыть книжную полку" data-books-label="shelf">
+    <span class="books-entry-art" aria-hidden="true">
+      <span class="books-frame-left"></span><span class="books-frame-right"></span><span class="books-frame-top"></span>
+      <span class="books-entry-spines"><i></i><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="books-entry-arrow" aria-hidden="true">↗</span>
+  </button>
+  <div class="profile">
   <div class="avatar" id="avatar" title="Сменить фото" data-i18n-attr="title:profile.changePhoto"><span id="avatarLetter">✦</span><div class="hint" data-i18n="profile.changePhoto">Сменить фото</div></div>
   <input type="file" id="photoInput" accept="image/*" hidden>
   <h2 class="p-name" id="pName">Путешественница</h2>
@@ -530,6 +539,7 @@ if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mp
     </div>
     <div class="acc-msg" id="accMsg"></div>
   </div>
+</div>
 </div>
 </div></section>
 <section id="scenes" class="view"><div class="panel"><div class="section-title" data-i18n="nav.scenes">Кат-сцены</div><div class="cards scene-cards" id="sceneCards"></div><div class="empty" id="sceneEmpty" data-i18n="scenes.empty">Здесь будут собираться просмотренные кат-сцены.</div></div></section>
@@ -1552,7 +1562,7 @@ applyLang();
   // новости с popupUntil — сами открываются (один раз за посещение сайта)
   var popped={};
   function autoPop(){
-    if(document.body.classList.contains('splash')||view.classList.contains('on')) return;
+    if(document.body.classList.contains('splash')||document.body.classList.contains('books-active')||view.classList.contains('on')) return;
     var gl=document.getElementById('giftLayer'); if(gl&&gl.classList.contains('on')) return;
     var gm=document.getElementById('modal'); if(gm&&gm.classList.contains('open')) return;
     var now=Date.now();
@@ -1640,7 +1650,7 @@ applyLang();
   function check(){
     var now=Date.now();
     if(isSeen(GIFT.id)||now<Date.parse(GIFT.from)||now>Date.parse(GIFT.notifyUntil)) return;
-    if(document.body.classList.contains('splash')||layer.classList.contains('on')) return;
+    if(document.body.classList.contains('splash')||document.body.classList.contains('books-active')||layer.classList.contains('on')) return;
     var gm=$('modal'); if(gm&&gm.classList.contains('open')) return;
     var nv=$('newsView'); if(nv&&nv.classList.contains('on')) return;
     layer.classList.remove('showcard'); layer.classList.add('on'); layer.setAttribute('aria-hidden','false'); bells();
@@ -1667,4 +1677,51 @@ applyLang();
     var c=liveS().length;if(c!==cnt){cnt=c;render();}check();},20000);
 })();
 </script>
+<dialog class="books-dialog" id="booksDialog" aria-labelledby="booksHeading">
+  <div class="books-shell">
+    <header class="books-header">
+      <div>
+        <button type="button" id="booksBack" class="books-control" hidden data-books-text="back">← На полку</button>
+        <h2 id="booksHeading" class="books-sr" data-books-text="shelf">Книжная полка</h2>
+      </div>
+      <button type="button" class="books-control books-close" id="booksClose" aria-label="Закрыть" data-books-label="close" autofocus>×</button>
+    </header>
+    <div class="books-shelf" id="booksShelf">
+      <div class="books-volumes">
+        <button type="button" class="books-volume-choice" data-book="aliy-rassvet">
+          <span data-i18n="aliy.title">Алый рассвет</span>
+        </button>
+        <button type="button" class="books-volume-choice" data-book="ten-nadezhdy">
+          <span data-i18n="ten.title">Тень Надежды</span>
+        </button>
+        <button type="button" class="books-volume-choice" data-book="tma-serdca">
+          <span data-i18n="tma.title">Тьма сердца</span>
+        </button>
+      </div>
+    </div>
+    <section class="books-inspect" id="booksInspect" hidden>
+      <div class="books-turntable" id="booksTurntable" tabindex="0" role="group" aria-describedby="booksHint">
+        <div class="books-model" id="booksModel" aria-hidden="true">
+          <div class="books-face books-front"></div>
+          <div class="books-face books-rear">
+            <div class="books-rear-rule" aria-hidden="true"></div>
+            <h3 id="booksRearTitle"></h3>
+            <p id="booksRearText"></p>
+          </div>
+          <div class="books-face books-spine"><span id="booksSpineTitle"></span></div>
+          <div class="books-face books-fore"></div>
+          <div class="books-face books-top"></div>
+          <div class="books-face books-bottom"></div>
+        </div>
+      </div>
+      <p class="books-hint" id="booksHint" data-books-text="hint">Потяните книгу, чтобы повернуть</p>
+      <div class="books-actions">
+        <button type="button" class="books-control" id="booksShowCover" data-books-text="cover" aria-pressed="true">Обложка</button>
+        <button type="button" class="books-control" id="booksShowBlurb" data-books-text="blurb" aria-pressed="false">Аннотация</button>
+      </div>
+      <p class="books-sr" id="booksAccessibleBlurb" aria-live="polite"></p>
+    </section>
+  </div>
+</dialog>
+<script src="/books/bookshelf.js?v=cover-path" defer></script>
 </body></html>

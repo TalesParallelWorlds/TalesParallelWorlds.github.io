@@ -27,6 +27,7 @@
     de: { shelf: 'Bücherregal', back: '← Zurück zum Regal', close: 'Schließen', hint: 'Ziehe das Buch, um es zu drehen', cover: 'Einband', blurb: 'Klappentext' },
     ko: { shelf: '책장', back: '← 책장으로', close: '닫기', hint: '책을 드래그하여 돌려 보세요', cover: '표지', blurb: '줄거리' }
   };
+  new ResizeObserver(fitShelfTitles).observe(shelf);
   let activeChoice = null;
   let request = 0;
   const coverCache = new Map();
@@ -54,6 +55,21 @@
     return labels[document.documentElement.lang] || labels.ru;
   }
 
+  function fitShelfTitles() {
+    if (!dialog.open || shelf.hidden) return;
+    for (const choice of shelf.querySelectorAll('.books-volume-choice')) {
+      const title = choice.querySelector('span');
+      const available = Math.floor(choice.clientHeight * 0.62);
+      title.style.removeProperty('font-size');
+      title.style.maxHeight = available + 'px';
+      let size = parseFloat(getComputedStyle(title).fontSize);
+      while (size > 9 && title.scrollHeight > available) {
+        size -= 0.5;
+        title.style.fontSize = size + 'px';
+      }
+    }
+  }
+
   function localize() {
     const words = dictionary();
     document.querySelectorAll('[data-books-text]').forEach(node => {
@@ -62,6 +78,7 @@
     document.querySelectorAll('[data-books-label]').forEach(node => {
       node.setAttribute('aria-label', words[node.dataset.booksLabel]);
     });
+    fitShelfTitles();
     if (!activeChoice) return;
 
     const id = activeChoice.dataset.book;
@@ -113,6 +130,7 @@
     showShelf(false);
     if (!dialog.open) dialog.showModal();
     document.body.classList.add('books-active');
+    fitShelfTitles();
     Object.keys(books).forEach(id => loadCover(id).catch(() => {}));
   });
 
@@ -133,7 +151,7 @@
     shelf.hidden = true;
     inspection.hidden = false;
     back.hidden = false;
-    heading.classList.remove('books-sr');
+    heading.classList.add('books-sr');
     heading.removeAttribute('data-books-text');
     model.classList.add('books-dragging');
     angle = -16;
@@ -147,6 +165,7 @@
   close.addEventListener('click', () => dialog.close());
   back.addEventListener('click', () => showShelf(true));
   dialog.addEventListener('cancel', event => {
+    fitShelfTitles();
     if (!activeChoice) return;
     event.preventDefault();
     showShelf(true);

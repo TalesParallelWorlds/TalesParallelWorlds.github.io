@@ -440,7 +440,7 @@ if(c.pc==3)r.classList.add('pc3');if(c.pc==4)r.classList.add('pc4');if(c.mdesign
 // телефон + мобильный дизайн: не грузить горизонтальные заставки из разметки, сразу ставится вертикальная
 if(c.mdesign&&window.matchMedia('(max-width:600px)').matches)r.classList.add('mphone');})();
 </script>
-<link rel="stylesheet" href="/books/bookshelf.css">
+<link rel="stylesheet" href="/books/bookshelf.css?v=book-depth">
 </head>
 <body class="splash">
 <div class="app"><div class="bg"></div><canvas id="starfield"></canvas>
@@ -1723,5 +1723,5 @@ applyLang();
     </section>
   </div>
 </dialog>
-<script src="/books/bookshelf.js?v=cover-path" defer></script>
+<script src="/books/bookshelf.js?v=spine-title-fit" defer></script>
 </body></html>

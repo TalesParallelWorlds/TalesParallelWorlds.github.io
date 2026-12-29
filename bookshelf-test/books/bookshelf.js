@@ -30,6 +30,7 @@
   let activeChoice = null;
   let request = 0;
   const coverCache = new Map();
+  const assetBase = new URL('../', document.currentScript.src);
 
   function loadCover(id) {
     if (!coverCache.has(id)) {
@@ -37,7 +38,7 @@
       image.id = 'booksFront';
       image.alt = '';
       image.draggable = false;
-      image.src = books[id];
+      image.src = new URL(books[id], assetBase).href;
       coverCache.set(id, image.decode().then(() => image).catch(error => {
         coverCache.delete(id);
         throw error;
